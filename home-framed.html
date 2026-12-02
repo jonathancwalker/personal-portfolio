@@ -5,13 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Jonathan Walker · Framed sections</title>
   <meta name="description" content="Selected projects by Jonathan Walker in AI evaluation, product safety, and assistive technology.">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=5">
   <link rel="stylesheet" href="home-layouts.css">
+  <script src="portrait.js" defer></script>
 </head>
 <body>
   <main class="home home--framed">
     <header>
-      <h1>Jonathan Walker</h1>
+      <div class="home-title">
+        <a class="home-portrait" href="assets/jonathan-walker.jpg" aria-label="Enlarge portrait of Jonathan Walker">
+          <img src="assets/jonathan-walker.jpg" width="120" height="120" alt="">
+        </a>
+        <h1>Jonathan Walker</h1>
+      </div>
       <div class="intro-letter">
         <p>I’m Jonathan, an AI engineer at the NBA and a Duke Engineering grad student. I think a lot about humanity’s relationship with technology and how we steer it well, as AI increasingly integrates into our lives.</p>
         <p>I believe human well-being should be the fundamental objective of the machines we build. Tech should give us the clarity to make good decisions for ourselves, the time and attention to sustain meaningful relationships, and more room to live well. I see this as an <strong>unalienable</strong> right.</p>
@@ -162,5 +168,13 @@
       </dl>
     </section>
   </main>
+  <dialog class="portrait-dialog" aria-label="Portrait of Jonathan Walker">
+    <div class="portrait-dialog-content">
+      <form method="dialog">
+        <button type="submit" autofocus>Close</button>
+      </form>
+      <img src="assets/jonathan-walker.jpg" width="1000" height="729" alt="Jonathan Walker smiling beneath a stone arch.">
+    </div>
+  </dialog>
 </body>
 </html>

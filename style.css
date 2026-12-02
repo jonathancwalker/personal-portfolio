@@ -31,6 +31,46 @@ a:focus-visible {
 ::selection { background: #e1e9f7; }
 [id] { scroll-margin-top: 1rem; }
 
+.home-title { position: relative; --portrait-size: 120px; }
+.home-title h1 { padding-inline-end: calc(var(--portrait-size) + .75rem); }
+.home-portrait {
+  display: block;
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  width: var(--portrait-size);
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+.home-portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.82);
+  transform-origin: 53% 53%;
+}
+.portrait-dialog {
+  box-sizing: border-box;
+  width: min(42rem, calc(100% - 2rem));
+  max-width: none;
+  max-height: calc(100% - 2rem);
+  padding: 0;
+  border: 1px solid var(--rule);
+  color: var(--ink);
+  background: var(--paper);
+}
+.portrait-dialog::backdrop { background: rgb(24 23 20 / .72); }
+.portrait-dialog form { display: flex; justify-content: flex-end; margin: 0; padding: .35rem .5rem; }
+.portrait-dialog button { min-height: 44px; padding: 0 .65rem; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); font: inherit; cursor: pointer; }
+.portrait-dialog img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: calc(100dvh - 6rem);
+  object-fit: contain;
+}
+
 .intro-letter {
   margin-top: 1rem;
   max-width: 60ch;
@@ -144,8 +184,12 @@ a:focus-visible {
   gap: .28rem .9rem;
 }
 
+@media (max-width: 735px) {
+  .home-title { --portrait-size: 60px; }
+}
 @media (max-width: 540px) {
   main { width: calc(100% - 2.15rem); }
+  .home-title { --portrait-size: 48px; }
   .home-section { margin-top: 1.8rem; }
   .dated-row { grid-template-columns: minmax(0, 1fr); }
   .timeline-items li + li { margin-top: .5rem; }
@@ -154,6 +198,7 @@ a:focus-visible {
 }
 @media (max-width: 360px) {
   main { width: calc(100% - 1.65rem); }
+  .home-title h1 { font-size: 2rem; }
 }
 @media print {
   :root { background: #fff; }
