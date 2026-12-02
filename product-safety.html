@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Product Safety Engine · Jonathan Walker</title>
+  <meta name="description" content="Search 10,027 recalls to see how products like the one you’re designing have failed.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="case">
+    <a class="back-link" href="index.html">← Jonathan Walker</a>
+    <article>
+      <header class="case-header">
+        <h1>Product Safety Engine</h1>
+        <p class="case-action"><a href="assets/product-safety-walkthrough.mp4#t=174">Watch a recall search</a></p>
+      </header>
+
+      <section class="case-overview">
+        <h2>Summary</h2>
+        <p>I built a search tool that helps designers find out how similar products have failed. It ranks 10,027 recall notices against a product description and links each result to the original notice.</p>
+      </section>
+
+      <section class="case-overview">
+        <h2>Motivation</h2>
+        <p>If a team has already recalled a product because a part came loose or the whole thing tipped over, I’d want to know that while I could still change my design. I wanted those examples to be easy to find before a design review.</p>
+      </section>
+
+      <section>
+        <h2>Why I dropped the risk ranking</h2>
+        <p>My first question was which products were the most dangerous. I had roughly 70,000 incident reports, so I started counting. The problem was that I had no reliable way to tell how many units were in use or how often people used them. A product with twice as many reports might be in ten times as many homes.</p>
+        <p>I dropped the risk ranking and switched to recall notices. Even one notice can tell a designer something useful if it describes a failure their design might have in common. The challenge was finding that notice without already knowing what had gone wrong.</p>
+      </section>
+
+      <section>
+        <h2>Search design</h2>
+        <p>I built the dashboard in Python and Streamlit. For each recall, I indexed the product title and the part of the description that says what the recall involves. I kept the company name and hazard out of the ranking text. If I’m looking for similar products, a common hazard like fire can make a lot of unrelated products look relevant.</p>
+        <p>I blended TF-IDF keyword scores and embedding similarity equally. Keyword search rewards a shared phrase like “teething toy.” The embedding can bring “hoverboard” closer to “self-balancing scooter.” If no result clears 0.55 embedding similarity, the dashboard says there’s no close match. Each result still links to the original notice so a designer can read the actual failure in full.</p>
+      </section>
+
+      <section>
+        <h2>Example search</h2>
+        <p>For “playground,” several of the closest matches involved falls or tip-overs. A fall tells me what happened to someone. It leaves a lot open about what happened to the equipment. I’d open those notices to find out which part gave way and whether my design relies on a similar part. The chart counts hazards only within the retrieved notices.</p>
+        <figure>
+          <a href="assets/product-safety-search.jpg"><img src="assets/product-safety-search.jpg" width="1280" height="720" loading="lazy" alt="A playground search with a hazard chart and a table of the ten closest recalls."></a>
+          <figcaption>The “playground” results show the most similar recalls and the hazards mentioned in those notices.</figcaption>
+        </figure>
+      </section>
+
+      <section>
+        <h2>Evaluating the tool</h2>
+        <p>My first plan was to show the recalls to teams submitting a product to a testing lab and measure how many passed on the first try within 90 days. There’s a problem with that measure. If a team caught a serious issue and took time to redesign the product, the delay could make the tool look less effective.</p>
+        <p>I’d move the test earlier, compare it with ordinary keyword search, and look at which failures teams catch and what they change as a result.</p>
+        <p class="source-notes"><a href="https://designtk530-p1-landmines.streamlit.app/">Hosted Streamlit dashboard</a> · <a href="assets/product-safety-walkthrough.mp4#t=174">Recorded walkthrough</a></p>
+      </section>
+    </article>
+    <nav class="case-footer" aria-label="Project navigation">
+        <a href="index.html#projects">← All projects</a>
+        <a href="offcut.html">Offcut →</a>
+    </nav>
+  </main>
+</body>
+</html>

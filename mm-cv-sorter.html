@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>M&amp;M Sorter · Jonathan Walker</title>
+  <meta name="description" content="A Raspberry Pi and a set of motorized chutes sort four kinds of M&amp;Ms by sight.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="case">
+    <a class="back-link" href="index.html">← Jonathan Walker</a>
+    <article>
+      <header class="case-header">
+        <h1>M&amp;M Sorter</h1>
+        <p class="case-action"><a href="https://www.youtube.com/watch?v=LQEjZCzAA0Y">Watch the prototype</a></p>
+      </header>
+
+      <section class="case-overview">
+        <h2>Summary</h2>
+        <p>I built a machine that sorts four kinds of M&amp;Ms by sight. A Raspberry Pi classifies each piece from a camera image and turns a series of chutes to direct it into a bin.</p>
+      </section>
+
+      <section class="case-overview">
+        <h2>Motivation</h2>
+        <p>I wanted to build something with computer vision where I could watch a prediction play out. Sorting M&amp;Ms seemed fun, and a peanut M&amp;M landing in the bin for minis would be pretty hard to miss.</p>
+      </section>
+
+      <section>
+        <h2>Chutes and hardware</h2>
+        <p>I borrowed the layout of a Plinko board and made its branches movable. I used popsicle sticks and toothpicks to work out how far a chute had to turn and where a piece would land. I tested one servo-driven branch before I built out the rest of the foam-core enclosure. It was much easier to adjust how far the branch turned while I only had one path to worry about.</p>
+        <figure>
+          <a href="assets/mm-sorter-prototype.png"><img src="assets/mm-sorter-prototype.png" width="1000" height="563" loading="lazy" alt="The tabletop sorter on a workbench with foam-core chutes and separate catch bins."></a>
+          <figcaption>The tabletop build after I installed the chutes and bins.</figcaption>
+        </figure>
+      </section>
+
+      <section>
+        <h2>Training data</h2>
+        <p>I used the sorter’s own camera to collect training images. That gave me the same viewing angle and background the model would see when the machine was running. I wrote a script to capture and label each piece as I put it in front of the camera.</p>
+        <p>I trained a small YOLO classifier to distinguish original, mini, peanut, and peanut butter M&amp;Ms, and a separate model to recognize color. The type classifier also needed to tell the difference between an empty frame and an object the sorter should reject.</p>
+        <figure>
+          <a href="assets/mm-capture-setup.avif"><img src="assets/mm-capture-setup.avif" width="1200" height="734" loading="lazy" alt="Original camera samples for a rejected object, an empty frame, minis, original, peanut, and peanut butter M&amp;Ms."></a>
+          <figcaption>Examples from the camera setup, including an empty frame and something the sorter should reject.</figcaption>
+        </figure>
+        <p>I got a little carried away collecting examples of things that weren’t M&amp;Ms. The first classifier rejected just about everything. When I plotted the counts, I had more than twice as many reject images as I had examples of any one candy type. I rebalanced the training set and retrained the model.</p>
+        <figure>
+          <a href="assets/mm-reject-class.avif"><img src="assets/mm-reject-class.avif" width="1000" height="620" loading="lazy" alt="The original training-set bar chart shows more than twice as many reject images as any individual candy type."></a>
+          <figcaption>Class counts before I rebalanced the training set.</figcaption>
+        </figure>
+      </section>
+
+      <section>
+        <h2>Prototype results</h2>
+        <p>In the demo, the Pi identifies the candy and sets the servos to route it. Watching the pieces land, I could see two ways to get a bad sort. Sometimes the model picked the wrong type. Other times it got the type right and the M&amp;M bounced off a chute on its way down.</p>
+        <p>On the next run I’d record three things for each piece. What was it, what did the model call it, and where did it land? Then I could see which mistakes were worth collecting more photos for and which ones I could fix by changing the angle of a chute.</p>
+        <p class="source-notes"><a href="https://www.fromjonathan.com/portfolio-pages/mm-cv-sorter">Original build notes and training plots</a> · <a href="https://www.youtube.com/watch?v=LQEjZCzAA0Y">Prototype demo</a></p>
+      </section>
+    </article>
+    <nav class="case-footer" aria-label="Project navigation">
+      <a href="index.html#projects">← All projects</a>
+    </nav>
+  </main>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Offcut · Jonathan Walker</title>
+  <meta name="description" content="A constrained environment for studying how AI agents make and revise collages.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="case">
+    <a class="back-link" href="index.html">← Jonathan Walker</a>
+    <article>
+      <header class="case-header">
+        <h1>Offcut</h1>
+        <p class="case-action"><a href="https://jonathancwalker.github.io/offcut/">Open gallery</a></p>
+      </header>
+
+      <section class="case-overview">
+        <h2>Summary</h2>
+        <p>I built Offcut, a constrained environment where AI agents make collages from a fixed set of images. I can replay every cut, placement, and revision to see how an agent arrived at the finished piece.</p>
+      </section>
+
+      <section class="case-overview">
+        <h2>Motivation</h2>
+        <p>I’m curious how an AI model describes itself and whether that description shows up in the choices it makes. Collage gave me a way to ask the question and watch what the model actually did with the materials I gave it.</p>
+      </section>
+
+      <section>
+        <h2>Tools and constraints</h2>
+        <p>An agent starts with a blank canvas, a handful of images, and a limit on how many actions it can take. It can cut out a polygon, place it, change its size or rotation, and move it in front of or behind another piece. Between batches of actions, it can look at the canvas and revise what it’s made.</p>
+        <p>A Node server records each accepted action and renders the canvas with Sharp. Once a run is saved, the gallery can rebuild it step by step without calling the model again. You can trace a fragment back to its source and see every time the agent adjusted it.</p>
+      </section>
+
+      <section>
+        <h2>An open-ended run</h2>
+        <p>Before asking models to describe themselves, I wanted to see what one would make if I left the subject up to it. For <em>The Tidal Observatory</em>, a fresh Codex agent got six images drawn at random from a pool of 21. It used five. The moon is a piece of an airship photograph. The fish comes from a single illustration, but the agent cut out the body and each of its four fins separately.</p>
+        <figure>
+          <a href="assets/offcut-observatory-sequence.jpg"><img src="assets/offcut-observatory-sequence.jpg" width="1284" height="504" loading="lazy" alt="Three stages of a collage. The piers and moon appear first, a fish is added next, and the final collage adds a deck, figures, and shells."></a>
+          <figcaption><em>The Tidal Observatory</em> by a Codex agent, after 12, 22, and 44 actions. <a href="https://github.com/jonathancwalker/offcut/blob/main/public/sources/CREDITS.md">Image credits</a></figcaption>
+        </figure>
+        <p>The part I like best happens near the end. The agent goes back and nudges the fins into place to close the gaps around the fish. You’d have a hard time spotting that revision in the finished image. It stopped after 44 of its 120 available actions. Replaying those actions reproduced the final PNG and SVG exactly.</p>
+      </section>
+
+      <section>
+        <h2>How models depict themselves</h2>
+        <p>In the gallery, I asked models to depict aspects of themselves. You can compare their responses to the same question, replay each collage, and read the notes the model left about its choices.</p>
+        <p>I’m still unsure how much to read into those notes. If a model gives a compelling account of why it chose a particular image, I want to see what happens when I change the available images or their order. Does it try to make the same thing out of different materials? Offcut lets me vary those conditions, hold the prompt and action limit fixed, and look for the choice again.</p>
+        <p class="source-notes"><a href="https://github.com/jonathancwalker/offcut/tree/main/experiments/003">Experiment record</a> · <a href="https://jonathancwalker.github.io/offcut/">Gallery and replays</a></p>
+      </section>
+    </article>
+    <nav class="case-footer" aria-label="Project navigation">
+        <a href="index.html#projects">← All projects</a>
+        <a href="plainer.html">Plainer →</a>
+    </nav>
+  </main>
+</body>
+</html>

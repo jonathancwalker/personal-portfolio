@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ad Lens · Jonathan Walker</title>
+  <meta name="description" content="A Chrome extension that points out how an ad’s wording and design try to persuade you.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="case">
+    <a class="back-link" href="index.html">← Jonathan Walker</a>
+    <article>
+      <header class="case-header">
+        <h1>Ad Lens</h1>
+      </header>
+
+      <section class="case-overview">
+        <h2>Summary</h2>
+        <p>Right-click an ad and Ad Lens points out how it’s trying to persuade you. I built the Chrome extension to show the explanation alongside the exact image the model saw.</p>
+      </section>
+
+      <section class="case-overview">
+        <h2>Motivation</h2>
+        <p>I’m interested in the choices you barely notice in an ad, like how big the price is relative to the terms. I wanted to be able to stop on an ad, take a closer look, and decide for myself whether the model’s read made sense.</p>
+      </section>
+
+      <section>
+        <h2>Browser design</h2>
+        <p>I started with a separate app for comparing models and prompts. That worked for running experiments. But if I saw an interesting ad halfway down a recipe page, I probably wouldn’t save the image, open another app, and upload it. I worked with Codex to bring the analysis into the browser.</p>
+        <p>With the ad right there, you can be pretty specific about what the model should explain. If it says an ad appeals to authority, whose authority? Where does it show up? How is the advertiser using it to make a claim more believable?</p>
+      </section>
+
+      <section>
+        <h2>Capturing the ad</h2>
+        <p>The extension starts from the right-click target and checks likely boundaries for the ad. Ads often sit in their own frames, so I had to account for the position of the frame as well as the element inside it. I kept a manual crop for pages where the automatic boundary is ambiguous. The crop goes through a local Node server that calls the vision model.</p>
+        <p>On one page, a banner that stayed in place as I scrolled ended up in the crop. The model quoted the banner as if it belonged to the ad. Its explanation made sense for the image I’d sent it. I’d sent it the wrong image.</p>
+        <p>That’s why I kept the preview. You can spot a bad crop, and if the page swaps in a different ad, you still have the one the explanation refers to.</p>
+        <figure>
+          <a href="assets/ad-lens-live-reading.jpg"><img src="assets/ad-lens-live-reading.jpg" width="1220" height="920" loading="lazy" alt="Ad Lens showing the captured ad and a reading that points to the headline and price."></a>
+          <figcaption>A capture from the extension on a recipe page. The preview shows exactly what went into the reading.</figcaption>
+        </figure>
+      </section>
+
+      <section>
+        <h2>Classification pilot</h2>
+        <p>I trained a classifier on 2,500 ads using TF-IDF scores for the words in each image and visual features from a frozen Vision Transformer. For 25 ads I’d set aside, I gave a vision-language model the image, the text, and the classifier’s three best guesses. I compared both sets of predictions with human annotations across 16 persuasion tactics.</p>
+        <ul>
+          <li><strong>First choice.</strong> Agreement with the dataset labels went from 15 to 18 out of 25. Four misses were corrected and one new miss was introduced.</li>
+          <li><strong>At least one match in the top three.</strong> Agreement went from 19 to 23 out of 25.</li>
+        </ul>
+        <p>In a car ad, the model cited a Motor Trend award and picked up an appeal to authority that the classifier missed. In a Wheat Thins ad, the only human label was “Others.” Any more specific reading would count as a miss.</p>
+        <p>I’d test the vision-language model on its own to see how much the classifier helped. I’d also ask people to point to the evidence for each explanation. That gets closer to why I built the extension in the first place.</p>
+        <p class="source-notes"><a href="assets/ad-lens-progress-brief.pdf">Project brief and evaluation</a></p>
+      </section>
+    </article>
+    <nav class="case-footer" aria-label="Project navigation">
+        <a href="index.html#projects">← All projects</a>
+        <a href="product-safety.html">Product Safety Engine →</a>
+    </nav>
+  </main>
+</body>
+</html>
