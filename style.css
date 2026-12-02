@@ -32,13 +32,10 @@ a:focus-visible {
 [id] { scroll-margin-top: 1rem; }
 
 .home .intro {
-  margin: .75rem 0 0;
-  max-width: 30ch;
-  font-size: clamp(1.33rem, 3vw, 1.6rem);
-  line-height: 1.27;
+  margin-top: 1rem;
+  max-width: 60ch;
 }
-.home .intro-context, .home .bio { margin-top: .6rem; max-width: 53ch; }
-.home .bio { color: var(--muted); }
+.intro-signature { font-style: italic; }
 .home-links {
   display: flex;
   flex-wrap: wrap;
@@ -48,6 +45,9 @@ a:focus-visible {
 }
 .home-section { margin-top: 2.25rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
 .home-section h2 { font-size: 1.43rem; }
+.writing-list { list-style: none; margin: .88rem 0 0; padding: 0; }
+.writing-list time { margin-inline-start: .6rem; color: var(--muted); font-size: .86rem; white-space: nowrap; }
+.writing-list p { margin-top: .15rem; }
 .project-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
@@ -120,7 +120,15 @@ a:focus-visible {
 .evidence-pair a { display: block; min-width: 0; }
 .evidence-pair img { width: 100%; }
 .source-notes { font-size: .88rem; }
-.note-body { margin-top: 1.4rem; }
+.note-body { margin-top: 1.4rem; max-width: 63ch; }
+.note-body ol { padding-inline-start: 1.35rem; }
+.note-body blockquote {
+  margin: 1.4rem 0;
+  padding-inline-start: 1rem;
+  border-inline-start: 2px solid var(--rule);
+}
+.note-body hr { margin-block: 1.65rem 1rem; border: 0; border-top: 1px solid var(--rule); }
+.note-body h2 { font-size: 1.28rem; }
 .case-footer {
   border-top: 1px solid var(--rule);
   margin-top: 2.15rem;
