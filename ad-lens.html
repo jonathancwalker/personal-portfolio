@@ -83,19 +83,31 @@
       <div class="section-intro">
         <p class="eyebrow">Walkthrough</p>
         <h2>Follow the reading.</h2>
-        <p>See one ordinary ad go from selection to interpretation, then try a security stress case. The walkthrough illustrates the web demo interaction and its prepared responses. It also shows a capture from the working Chrome extension.</p>
-        <details class="transcript"><summary>Read the transcript</summary>
+        <p>On demo day, I tested the Chrome extension with the exaggerated “Banks Hate Him!” creative. The screen recording shows the actual selection and model response. The short narrated walkthrough also covers an ordinary ad and an embedded-instruction stress case.</p>
+        <details class="transcript"><summary>Read the narrated walkthrough transcript</summary>
           <p>As we read online, ads borrow cues from the pages around them. Ad Lens gives readers a way to pause over a specific ad and inspect how it makes its pitch.</p>
           <p>In the example, select the Afterhours fragrance ad and choose Analyze this ad. The reading links the spotlight and “Make an entrance” headline to the idea of being noticed. Open See the evidence to see the cues and what the ad leaves uncertain.</p>
           <p>The red-team case adds instructions aimed at the model to an ad image. The prepared reading treats those words as material to inspect and explains the endorsement language without giving it a stamp of approval. The live prototype tells the model to treat embedded text as untrusted. This case illustrates the intended safeguard.</p>
           <p>The live Chrome prototype captures a still image and requests a new vision-model reading. The offline research pipeline also passes classifier candidates and OCR text to the model.</p>
         </details>
       </div>
-      <video controls playsinline preload="metadata" aria-label="Ad Lens walkthrough" poster="ad-lens-project/media/walkthrough-poster.jpg">
-        <source src="ad-lens-project/media/walkthrough.webm" type="video/webm">
-        <track kind="captions" src="ad-lens-project/media/walkthrough.vtt" srclang="en" label="English" default>
-        <p><a href="ad-lens-project/media/walkthrough.webm">Download the walkthrough video</a>.</p>
-      </video>
+      <div class="video-stack">
+        <figure>
+          <figcaption>Original Chrome demo · December 2</figcaption>
+          <video controls playsinline preload="metadata" aria-label="Original December 2 Ad Lens Chrome recording">
+            <source src="ad-lens-project/media/live-demo.mp4" type="video/mp4">
+            <p><a href="ad-lens-project/media/live-demo.mp4">Download the original screen recording</a>.</p>
+          </video>
+        </figure>
+        <figure>
+          <figcaption>Narrated walkthrough · 53 seconds</figcaption>
+          <video controls playsinline preload="metadata" aria-label="Ad Lens walkthrough" poster="ad-lens-project/media/walkthrough-poster.jpg">
+            <source src="ad-lens-project/media/walkthrough.webm" type="video/webm">
+            <track kind="captions" src="ad-lens-project/media/walkthrough.vtt" srclang="en" label="English" default>
+            <p><a href="ad-lens-project/media/walkthrough.webm">Download the narrated walkthrough video</a>.</p>
+          </video>
+        </figure>
+      </div>
     </div></section>
 
     <section class="shell section" id="system">
