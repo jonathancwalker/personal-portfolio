@@ -6,53 +6,37 @@
   <title>Plainer · Jonathan Walker</title>
   <meta name="description" content="A tool to decompose dense privacy policies into individual claims in plain language, so we can understand what data practices we’re agreeing to.">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="case-studies.css">
 </head>
 <body>
-  <main class="case">
+  <main class="case visual-case">
     <a class="back-link" href="index.html">← Jonathan Walker</a>
     <article>
       <header class="case-header">
         <h1>Plainer</h1>
+        <p class="case-lead">I wanted to break privacy policies into pieces we can actually understand, so we can decide what we’re comfortable agreeing to. Plainer gives you one claim at a time and lets you check it against the original wording.</p>
       </header>
 
-      <section class="case-overview">
-        <h2>Summary</h2>
-        <p>Plainer breaks a privacy policy into short, plain-language claims. You can check each one against the original wording and keep a record of what you’re comfortable with, what concerns you, and what you still have questions about.</p>
-      </section>
+      <figure class="case-hero">
+        <div class="case-images">
+          <a href="assets/privacy-planner-claim.png"><img src="assets/privacy-planner-claim.png" width="1080" height="960" alt="Plainer claim card from the Meta overview, with options to react or check the source."></a>
+          <a href="assets/privacy-planner-source.png"><img src="assets/privacy-planner-source.png" width="1080" height="960" alt="Plainer’s source view showing the policy wording behind the card."></a>
+        </div>
+        <figcaption>A card from the saved Meta overview beside the original policy text. Select either screenshot to read it at full size.</figcaption>
+      </figure>
 
-      <section class="case-overview">
-        <h2>Motivation</h2>
-        <p>Privacy policies tell us what companies can do with our data, but they take real work to read. Companies have an incentive to get us through that step quickly. I wanted to break those terms into pieces we can actually understand, so we can decide what we’re comfortable agreeing to.</p>
+      <section>
+        <h2>Let people decide how far to read</h2>
+        <p>I worked with Codex on the reading experience, starting with saved policies. The full Meta review came to 174 cards. I added an 8-card overview and made the difference in coverage visible. If you stop halfway through, your <a href="assets/privacy-planner-report.png">partial report</a> shows what you reviewed and what’s still open.</p>
       </section>
 
       <section>
-        <h2>Review flow</h2>
-        <p>I designed the review around one claim at a time. A reaction is a note to yourself. You can look up the clause, skip it, or leave a question and keep going. The browser saves your place locally. If you stop halfway through, the report shows what you’ve reviewed and what’s still open.</p>
-        <p>Breaking a policy into smaller pieces doesn’t necessarily make it a quick read. The detailed review of the saved Meta policy comes to 174 cards. I added an 8-card overview and made the difference in coverage visible so you know how much you’ve left unread.</p>
-        <figure class="figure-narrow">
-          <a href="assets/privacy-planner-claim.png"><img src="assets/privacy-planner-claim.png" width="1080" height="960" loading="lazy" alt="A Plainer claim card with progress, a link to check the source, and response options."></a>
-          <figcaption>A card from the saved Meta overview. <a href="assets/privacy-planner-source.png">See the linked source</a> or <a href="assets/privacy-planner-report.png">open the partial report</a>.</figcaption>
-        </figure>
+        <h2>The quote was right. The claim was wrong.</h2>
+        <p>Meta’s policy puts the same list of data types under several purposes. The parser dropped the heading that explained why Meta used the data. The quote passed the check word for word. The card was wrong about what the data was used for.</p>
+        <p>I changed how the parser reads those headings. In the examples I rechecked, the marketing and research lists stayed attached to the right purpose.</p>
       </section>
 
-      <section>
-        <h2>Generating and checking claims</h2>
-        <p>I worked with Codex on the reading experience using saved policies first. Then we added imports from a URL, pasted text, or a file. A local Node server splits the policy into passages, saves their section headings and positions, and sends them to OpenAI for plain-language claims.</p>
-        <p>Each claim needs a verbatim quote. The server checks the quote against the cited passage and uses its position to link back to the source. If the model skips a substantive passage, Plainer can show the original text as a card.</p>
-      </section>
-
-      <section>
-        <h2>What the audit found</h2>
-        <p>In an audit of policies from Meta, TikTok, OpenAI, and Anthropic, the first version made cards out of headings and navigation links. I gave the model a way to identify those sections so we could keep them in the source and skip them in the review.</p>
-        <p>The harder error to catch was in Meta’s policy. The same list of data types appeared under several different purposes. The parser treated a label within the list as a new section, dropping the heading that explained why Meta used the data. The quote passed the check word for word. The card was wrong about what the data was used for.</p>
-        <p>We changed how the parser recognized those headings. In the examples I rechecked, the lists for marketing and research stayed attached to the right purpose.</p>
-      </section>
-
-      <section>
-        <h2>What I’d test next</h2>
-        <p>I’d ask readers to find out what a company can do with a specific piece of information and under what conditions. I’m especially interested in when they open the source. Can they tell when the short version leaves them with too little information to decide?</p>
-        <p class="source-notes"><a href="https://github.com/jonathancwalker/bite-sized-privacy-policy">Code and project notes</a></p>
-      </section>
+      <p class="source-notes case-sources"><a href="https://github.com/jonathancwalker/bite-sized-privacy-policy">Code and project notes</a></p>
     </article>
     <nav class="case-footer" aria-label="Project navigation">
         <a href="index.html#projects">← All projects</a>

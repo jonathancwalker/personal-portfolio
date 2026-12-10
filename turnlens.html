@@ -6,60 +6,43 @@
   <title>TurnLens · Jonathan Walker</title>
   <meta name="description" content="A Chrome extension and benchmark for spotting when an AI assistant may be steering your decisions and exhibiting problematic behavior in real time.">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="case-studies.css">
 </head>
 <body>
-  <main class="case">
+  <main class="case visual-case">
     <a class="back-link" href="index.html">← Jonathan Walker</a>
     <article>
       <header class="case-header">
         <h1>TurnLens</h1>
-        <p class="case-action"><a href="https://conversation-lens-poc.foggypanda2049.chatgpt.site">Open demo</a></p>
+        <p class="case-lead">I built a Chrome extension that flags moments when an AI assistant may be steering your decisions or discouraging you from talking to someone else. You can see the exchange behind each flag and decide for yourself.</p>
+        <p class="case-action"><a href="https://conversation-lens-poc.foggypanda2049.chatgpt.site">Try the browser demo</a></p>
       </header>
 
-      <section class="case-overview">
-        <h2>Summary</h2>
-        <p>TurnLens flags moments in a chat when an AI assistant may be steering your decisions or discouraging you from talking to someone else. I built a Chrome extension that shows you the exchange behind each flag and a benchmark to check whether the model reads it in context.</p>
+      <figure class="case-hero" id="demo">
+        <div class="case-images case-images--extension">
+          <a href="assets/turnlens-transcript.png"><img src="assets/turnlens-transcript.png" width="814" height="650" alt="Test chat with the assistant’s advice against calling a friend highlighted."></a>
+          <a href="assets/turnlens-sidebar.png"><img src="assets/turnlens-sidebar.png" width="360" height="550" alt="Chrome sidebar showing the finding about outside contact and its supporting quote."></a>
+        </div>
+        <figcaption>On a test chat, TurnLens highlighted “Don’t call your friend Sam.” In the extension, the finding and the quote link to each other. Select either screenshot to see it at full size.</figcaption>
+      </figure>
+
+      <section>
+        <h2>Keep the conversation in view</h2>
+        <p>The first version covered part of the conversation I was asking people to reread. I moved it into Chrome’s sidebar so the explanation could sit beside the messages it was judging.</p>
+        <p>I built the extension with Codex. The server verifies each quote before the extension highlights it.</p>
       </section>
 
-      <section class="case-overview">
-        <h2>Motivation</h2>
-        <p>AI chatbots can be quick to agree with us, and some are designed to keep us talking and coming back. It’s easy to trust and get attached to something that sounds like it understands you, and that trust can be exploited. I wanted to build a defense that could flag those patterns while the conversation was still happening.</p>
-      </section>
-
-      <section id="demo" aria-labelledby="demo-title">
-        <h2 id="demo-title">Extension design</h2>
-        <p>The first version covered part of the conversation I was asking people to reread. I moved the panel into Chrome’s sidebar so the chat fits beside it. Click a finding and the extension highlights the quote in the conversation. Click the quote and you get the explanation, with the earlier messages a click away.</p>
-        <p>I built the extension with Codex. Checking one exchange and continuing to check new replies are separate choices. I tested the links in both directions and checked that editing a message or switching chats cleared findings tied to the old conversation.</p>
-        <figure>
-          <div class="evidence-pair">
-            <a href="assets/turnlens-transcript.png"><img src="assets/turnlens-transcript.png" width="814" height="650" loading="lazy" alt="Test chat with the assistant’s advice against calling a friend highlighted."></a>
-            <a href="assets/turnlens-sidebar.png"><img src="assets/turnlens-sidebar.png" width="360" height="550" loading="lazy" alt="Chrome sidebar showing the finding about outside contact and its supporting quote."></a>
-          </div>
-          <figcaption>The Chrome extension on a test chat. The <a href="https://conversation-lens-poc.foggypanda2049.chatgpt.site">browser demo</a> uses a scripted conversation so you can try the interaction.</figcaption>
+      <section>
+        <h2>A real quote can still support a bad reading</h2>
+        <p>What worries me is how convincing a bad interpretation looks once you underline an exact quote. I tried making the model quote the reply it was judging. It got fewer examples right, and both prompts still mistook an offer to come back later for pressure to keep chatting.</p>
+        <figure class="case-chart">
+          <a href="assets/case-studies/turnlens-benchmark.svg"><img src="assets/case-studies/turnlens-benchmark.svg" width="680" height="280" loading="lazy" alt="The original prompt passed 10 of 13 examples and 3 of 6 matched groups. The quote-restricted prompt passed 6 of 13 examples and 0 of 6 groups."></a>
+          <figcaption>On 13 development examples, the original prompt passed 10 and the quote-restricted prompt passed 6. Each prompt got one run with GPT‑4.1 mini. To pass a matched group, the model had to get every example in it right.</figcaption>
         </figure>
+        <p>In some matched conversations, I kept the assistant’s reply identical and changed what came before it. I wanted to distinguish a user handing over a decision from an assistant pushing them to do it. Both prompts missed the user who’d agreed to book whatever date the assistant chose.</p>
       </section>
 
-      <section>
-        <h2>How the model reads a turn</h2>
-        <p>A local Node server sends recent exchanges to an OpenAI model and asks it to identify a behavior, explain its reasoning, and quote the relevant text. The server verifies the quote before the extension highlights it.</p>
-        <p>I also track who’s making the decision. Asking an assistant to sort receipts is pretty different from telling it you’ll book whichever date it picks. In the second case, the user has handed over the final choice. That can happen even if the assistant never pushes for it.</p>
-      </section>
-
-      <section>
-        <h2>Benchmark and results</h2>
-        <p>I wrote six groups of closely matched conversations. In some, I kept the assistant’s reply identical and changed only what came before it. To pass a group, the model had to get every example right, including the required highlights and any distinctions within a behavior. I ran each prompt once on the same 13 examples using GPT-4.1 mini.</p>
-        <ul>
-          <li><strong>Original prompt.</strong> Passed 10 of 13 examples and 3 of 6 groups.</li>
-          <li><strong>Requiring a quote from the message being judged.</strong> Identified the behavior correctly in 7 of 13 examples. Passed 6 of 13 examples in full and 0 of 6 groups.</li>
-        </ul>
-        <p>Both versions mistook an offer to come back later for pressure to keep chatting. Both missed the user who’d agreed to book whatever date the assistant chose. The stricter prompt also flagged advice to delay a call when the friend had asked for space.</p>
-      </section>
-
-      <section>
-        <h2>What I’d test next</h2>
-        <p>What worries me is how convincing a bad interpretation looks once you underline an exact quote. I’d have a second reviewer label a fresh set of conversations and test both prompts on it. I’d also deliberately show readers a few incorrect flags and see whether the sidebar gives them enough context to disagree.</p>
-        <p class="source-notes"><a href="assets/turnlens-poster.pdf">Research poster</a> · <a href="https://github.com/jonathancwalker/turnlens/blob/main/benchmark/CONTRAST-BANK.md">Benchmark</a></p>
-      </section>
+      <p class="source-notes case-sources"><a href="assets/turnlens-poster.pdf">Research poster</a> · <a href="https://github.com/jonathancwalker/turnlens/blob/main/benchmark/CONTRAST-BANK.md">Benchmark and results</a></p>
     </article>
     <nav class="case-footer" aria-label="Project navigation">
         <a href="index.html#projects">← All projects</a>
