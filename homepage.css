@@ -134,16 +134,41 @@
   object-fit: cover;
 }
 
-.project-thumbnail-top img,
-.project-thumbnail-turnlens img { object-position: top; }
+.project-thumbnail-top img { object-position: top; }
 
-.project-thumbnail-turnlens {
+.project-thumbnail-ad-lens {
   display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-template-rows: minmax(0, 1fr);
   gap: 1px;
   background: var(--rule);
 }
+
+.project-thumbnail-cropped {
+  position: relative;
+  display: block;
+  overflow: hidden;
+}
+
+.project-thumbnail-cropped img {
+  position: absolute;
+  width: var(--crop-width);
+  height: auto;
+  inset-inline-start: var(--crop-left);
+  inset-block-start: var(--crop-top);
+}
+
+/* Reframe original UI captures at the card’s aspect ratio. */
+.thumbnail-captured-ad {
+  --crop-width: 508%;
+  --crop-left: -27%;
+  --crop-top: -15%;
+  background: #f5f2eb;
+}
+
+.thumbnail-captured-ad img { clip-path: inset(7.1% 75.8% 73% 6.15%); }
+.thumbnail-ad-reading { --crop-width: 382%; --crop-left: -8.5%; --crop-top: -81%; }
+.thumbnail-finding { --crop-width: 100%; --crop-left: 0%; --crop-top: -109.5%; }
 
 .project-thumbnail-sequence { background: #f3efe3; }
 .project-thumbnail-sequence img { object-fit: contain; }
