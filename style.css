@@ -28,6 +28,26 @@ a:focus-visible {
   outline: 2px solid var(--link);
   outline-offset: 3px;
 }
+
+.email-copy {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--link);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: .15em;
+  cursor: pointer;
+}
+.email-copy:hover { text-decoration-thickness: .105em; }
+.email-copy:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+.email-copy-status {
+  color: var(--muted);
+  font-size: .85em;
+  overflow-wrap: anywhere;
+}
+.email-copy-status:not(:empty) { margin-inline-start: .4em; }
+
 ::selection { background: #e1e9f7; }
 [id] { scroll-margin-top: 1rem; }
 

@@ -6,60 +6,41 @@
   <title>PillStamp · Jonathan Walker</title>
   <meta name="description" content="A palm-operated blister-pack opener designed for people with limited grip strength.">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="case-studies.css">
 </head>
 <body>
-  <main class="case">
+  <main class="case visual-case">
     <a class="back-link" href="index.html">← Jonathan Walker</a>
     <article>
       <header class="case-header">
         <h1>PillStamp</h1>
+        <p class="case-lead">I designed a tabletop opener for pills in blister packs. I wanted the motion to feel like using a stapler, with the table taking the force you’d usually apply with your fingers.</p>
       </header>
 
-      <section class="case-overview">
-        <h2>Summary</h2>
-        <p>I designed PillStamp for people who have trouble gripping a blister pack or pushing a pill through the foil. You position the pack in a guide, press down with your palm, and slide out a tray to retrieve the pill.</p>
-      </section>
-
-      <section class="case-overview">
-        <h2>Motivation</h2>
-        <p>Several blister-pack openers I looked at still required a tight squeeze or precise finger placement. That’s a real barrier for people with limited hand strength or dexterity, including many older adults who take medication. I wanted to make the whole task easier, starting with a motion more people could do comfortably.</p>
-      </section>
+      <figure class="case-hero">
+        <a href="assets/pillstamp-cad.avif"><img src="assets/pillstamp-cad.avif" width="1744" height="823" alt="Original CAD showing PillStamp assembled and exploded, with the punch, blister guide, and collection tray visible."></a>
+        <figcaption>The guide lines up one blister under the punch. The pill drops into the tray below.</figcaption>
+      </figure>
 
       <section>
-        <h2>Design exploration</h2>
-        <p>I broke the task into three parts. You have to line up the blister, apply enough force to push the pill through, and get hold of the pill once it’s out. A trigger-style opener gives you leverage for the second part, but you still have to hold it steady and line up the pack.</p>
+        <h2>Getting the pill out of the tray matters, too</h2>
+        <p>I gave the tray a wide lip. If you need a precise pinch to pull it out, I’ve just moved the grip problem to the end of the task. I’d try it with people who have trouble gripping and see how they actually retrieve the pill.</p>
         <figure>
-          <a href="assets/pillstamp-sketches.avif"><img src="assets/pillstamp-sketches.avif" width="2048" height="781" loading="lazy" alt="Original hand sketches for PillStamp, including early handles, press shapes, and tray ideas."></a>
-          <figcaption>Early sketches of ways to support the pack, press the blister, and catch the pill.</figcaption>
+          <a href="assets/pillstamp-sketches.avif"><img src="assets/pillstamp-sketches.avif" width="2048" height="781" loading="lazy" alt="Original hand sketches of early PillStamp handles, press shapes, and tray ideas."></a>
+          <figcaption>Early sketches of different handles, press shapes, and ways to catch the pill.</figcaption>
         </figure>
       </section>
 
       <section>
-        <h2>Mechanism and assembly</h2>
-        <p>I borrowed the motion from a stapler and a hole punch. Both rest on a table, so you can lean into them with the heel of your hand. In my CAD design, the guide positions the blister under a punch pin. As you press, the pin pushes the pill through the foil and into the tray below.</p>
-        <p>I gave the tray a wide lip. If you need a precise pinch to pull it out, I’ve just moved the grip problem to the end of the task.</p>
-        <p>I designed the parts for injection molding. I tapered the walls so they could release from the mold and worked out where the parts could snap together. I used the exploded view to check the alignment of the guide and pin and the clearance around the sliding tray.</p>
+        <h2>The first punch pin was the weak spot</h2>
+        <p>I simulated a 250-pound person leaning on the press. A thicker punch pin raised the simulated safety factor from 1.7 to 3.2. I’d want to build one and see how the mechanism holds up after repeated use.</p>
         <figure>
-          <a href="assets/pillstamp-cad.avif"><img src="assets/pillstamp-cad.avif" width="1744" height="823" loading="lazy" alt="The original PillStamp CAD shows the opener assembled and exploded, with the guide and collection tray visible."></a>
-          <figcaption>Exploded and assembled views. The purple guide sits between the punch pin and the collection tray.</figcaption>
+          <a href="assets/pillstamp-load-study.avif"><img src="assets/pillstamp-load-study.avif" width="1632" height="840" loading="lazy" alt="Original CAD load simulations comparing the first punch pin with the thicker revision."></a>
+          <figcaption>Original load simulations for the first pin and the thicker revision.</figcaption>
         </figure>
       </section>
 
-      <section>
-        <h2>Load and cost checks</h2>
-        <p>Once I’d designed a press someone could lean on, I wanted to know how the pin would hold up under that load. I modeled a 250-pound person leaning on the press. Thickening the pin raised its estimated safety factor from <strong>1.7 to 3.2</strong>. At production scale, I estimated materials and assembly would cost <strong>$2.72 per unit</strong>.</p>
-        <figure>
-          <a href="assets/pillstamp-load-study.avif"><img src="assets/pillstamp-load-study.avif" width="1632" height="840" loading="lazy" alt="Two original CAD load simulations comparing the first punch pin with the thicker revision."></a>
-          <figcaption>The first punch pin (left) and the thicker revision (right) under the same simulated load.</figcaption>
-        </figure>
-      </section>
-
-      <section>
-        <h2>What I’d test next</h2>
-        <p>The simulation gave me an estimate of how the pin would hold up under a heavy load. The question I’d ask with a physical prototype is how little force someone can use and still open the pack.</p>
-        <p>I’d try several blister sizes with people who have limited grip strength. I’d watch where they have to reposition the pack or bring in a second hand, measure the force it takes to open it, and check that they can retrieve the pill intact.</p>
-        <p class="source-notes"><a href="https://www.fromjonathan.com/portfolio-pages/pillstamp">Original sketches, CAD, and analysis</a></p>
-      </section>
+      <p class="source-notes case-sources"><a href="https://www.fromjonathan.com/portfolio-pages/pillstamp">Original sketches, CAD, and analysis</a></p>
     </article>
     <nav class="case-footer" aria-label="Project navigation">
       <a href="index.html#projects">← All projects</a>

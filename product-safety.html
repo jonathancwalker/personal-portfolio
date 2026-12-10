@@ -6,53 +6,36 @@
   <title>Product Safety Engine · Jonathan Walker</title>
   <meta name="description" content="A search engine built on 10,000+ Consumer Product Safety Commission recalls to show how products similar to the one a team is building have failed in the past.">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="case-studies.css">
 </head>
 <body>
-  <main class="case">
+  <main class="case visual-case">
     <a class="back-link" href="index.html">← Jonathan Walker</a>
     <article>
       <header class="case-header">
         <h1>Product Safety Engine</h1>
-        <p class="case-action"><a href="assets/product-safety-walkthrough.mp4#t=174">Watch a recall search</a></p>
+        <p class="case-lead">I built a search tool that finds recalls for products like the one you’re designing. I wanted designers to see what went wrong before they settle on a design.</p>
       </header>
 
-      <section class="case-overview">
-        <h2>Summary</h2>
-        <p>I built a search tool that helps designers find out how similar products have failed. It ranks 10,027 recall notices against a product description and links each result to the original notice.</p>
-      </section>
-
-      <section class="case-overview">
-        <h2>Motivation</h2>
-        <p>If AI helps teams build products faster than ever, I want it to get easier to catch safety problems early, too. I wanted teams to be able to learn from what had already gone wrong while there was still time to change their design.</p>
-      </section>
+      <figure class="case-hero">
+        <video controls playsinline preload="none" width="960" height="576" poster="assets/product-safety-search.jpg" aria-label="Screen recording of a playground recall search">
+          <source src="assets/case-studies/recall-search.mp4" type="video/mp4">
+          <a href="assets/case-studies/recall-search.mp4">Download the recall search recording</a>
+        </video>
+        <figcaption>In this silent clip from the original demo, I search for “playground.” Falls and tip-overs appear in three of the ten closest recalls. The table links back to the individual notices.</figcaption>
+      </figure>
 
       <section>
         <h2>Why I dropped the risk ranking</h2>
-        <p>My first question was which products were the most dangerous. I had roughly 70,000 incident reports, so I started counting. The problem was that I had no reliable way to tell how many units were in use or how often people used them. A product with twice as many reports might be in ten times as many homes.</p>
-        <p>I dropped the risk ranking and switched to recall notices. Even one notice can tell a designer something useful if it describes a failure their design might have in common. The challenge was finding that notice without already knowing what had gone wrong.</p>
+        <p>A product with twice as many reports might be in ten times as many homes. I started with about 70,000 injury reports, but I didn’t know how many people used each product. I switched to 10,027 recall notices so I could surface documented failures in similar designs.</p>
       </section>
 
       <section>
-        <h2>Search design</h2>
-        <p>I built the dashboard in Python and Streamlit. For each recall, I indexed the product title and the part of the description that says what the recall involves. I kept the company name and hazard out of the ranking text. If I’m looking for similar products, a common hazard like fire can make a lot of unrelated products look relevant.</p>
-        <p>I blended TF-IDF keyword scores and embedding similarity equally. Keyword search rewards a shared phrase like “teething toy.” The embedding can bring “hoverboard” closer to “self-balancing scooter.” If no result clears 0.55 embedding similarity, the dashboard says there’s no close match. Each result still links to the original notice so a designer can read the actual failure in full.</p>
+        <h2>Start with similar products</h2>
+        <p>A fall tells me what happened to someone. It leaves a lot open about what happened to the equipment. I rank products by shared keywords and similarity in meaning, then show the hazards in those matches so you can read the notices for yourself.</p>
       </section>
 
-      <section>
-        <h2>Example search</h2>
-        <p>For “playground,” several of the closest matches involved falls or tip-overs. A fall tells me what happened to someone. It leaves a lot open about what happened to the equipment. I’d open those notices to find out which part gave way and whether my design relies on a similar part. The chart counts hazards only within the retrieved notices.</p>
-        <figure>
-          <a href="assets/product-safety-search.jpg"><img src="assets/product-safety-search.jpg" width="1280" height="720" loading="lazy" alt="A playground search with a hazard chart and a table of the ten closest recalls."></a>
-          <figcaption>The “playground” results show the most similar recalls and the hazards mentioned in those notices.</figcaption>
-        </figure>
-      </section>
-
-      <section>
-        <h2>Evaluating the tool</h2>
-        <p>My first plan was to show the recalls to teams submitting a product to a testing lab and measure how many passed on the first try within 90 days. There’s a problem with that measure. If a team caught a serious issue and took time to redesign the product, the delay could make the tool look less effective.</p>
-        <p>I’d move the test earlier, compare it with ordinary keyword search, and look at which failures teams catch and what they change as a result.</p>
-        <p class="source-notes"><a href="https://designtk530-p1-landmines.streamlit.app/">Hosted Streamlit dashboard</a> · <a href="assets/product-safety-walkthrough.mp4#t=174">Recorded walkthrough</a></p>
-      </section>
+      <p class="source-notes case-sources"><a href="https://designtk530-p1-landmines.streamlit.app/">Open the dashboard</a> · <a href="assets/product-safety-walkthrough.mp4">Full walkthrough with audio</a></p>
     </article>
     <nav class="case-footer" aria-label="Project navigation">
         <a href="index.html#projects">← All projects</a>

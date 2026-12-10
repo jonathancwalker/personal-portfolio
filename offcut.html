@@ -6,48 +6,35 @@
   <title>Offcut · Jonathan Walker</title>
   <meta name="description" content="A constrained agent environment to understand model reasoning and creativity along a multi-turn horizon.">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="case-studies.css">
 </head>
 <body>
-  <main class="case">
+  <main class="case visual-case">
     <a class="back-link" href="index.html">← Jonathan Walker</a>
     <article>
       <header class="case-header">
         <h1>Offcut</h1>
-        <p class="case-action"><a href="https://jonathancwalker.github.io/offcut/">Open gallery</a></p>
+        <p class="case-lead">I built a place for AI agents to make collages from images that already exist. I wanted to watch them work and see which choices I’d miss if I only looked at the finished piece.</p>
+        <p class="case-action"><a href="https://jonathancwalker.github.io/offcut/">Open the gallery and replays</a></p>
       </header>
 
-      <section class="case-overview">
-        <h2>Summary</h2>
-        <p>I built Offcut, a constrained environment where AI agents make collages from a fixed set of images. I can replay every cut, placement, and revision to see how an agent arrived at the finished piece.</p>
-      </section>
+      <figure class="case-hero case-chart">
+        <a href="assets/case-studies/offcut-action-sequence.svg"><img src="assets/case-studies/offcut-action-sequence.svg" width="730" height="330" alt="A sequence of 44 logged actions in five batches: 16 cuts, 16 placements, 10 transforms, one reorder, and one description. The final batch has five transforms followed by one description."></a>
+        <figcaption>Every accepted action in <em>The Tidal Observatory</em>, in the order it happened. Dashed lines separate five batches.</figcaption>
+      </figure>
 
-      <section class="case-overview">
-        <h2>Motivation</h2>
-        <p>I wanted to see what we could learn about a model’s creativity by watching it make a collage from images that already exist. As we give models more freedom to act, I’m also curious how they choose to represent themselves and others when the task leaves room for interpretation.</p>
+      <section>
+        <h2>Watch for the small revisions</h2>
+        <p>The part I like best happens near the end. The agent goes back and nudges the fins into place to close the gaps around the fish. You’d have a hard time spotting that revision in the finished image.</p>
+        <p>Offcut logs each accepted action, so it can replay a run without calling the model again. The agent stopped after 44 of its 120 available actions. Replaying those actions reproduced the final PNG and SVG exactly.</p>
       </section>
 
       <section>
-        <h2>Tools and constraints</h2>
-        <p>An agent starts with a blank canvas, a handful of images, and a limit on how many actions it can take. It can cut out a polygon, place it, change its size or rotation, and move it in front of or behind another piece. Between batches of actions, it can look at the canvas and revise what it’s made.</p>
-        <p>A Node server records each accepted action and renders the canvas with Sharp. Once a run is saved, the gallery can rebuild it step by step without calling the model again. You can trace a fragment back to its source and see every time the agent adjusted it.</p>
+        <h2>Change the materials and see what sticks</h2>
+        <p>If a model gives a compelling account of why it chose a particular image, I want to see what happens when I change the available images or their order. Does it try to make the same thing out of different materials?</p>
       </section>
 
-      <section>
-        <h2>An open-ended run</h2>
-        <p>Before asking models to describe themselves, I wanted to see what one would make if I left the subject up to it. For <em>The Tidal Observatory</em>, a fresh Codex agent got six images drawn at random from a pool of 21. It used five. The moon is a piece of an airship photograph. The fish comes from a single illustration, but the agent cut out the body and each of its four fins separately.</p>
-        <figure>
-          <a href="assets/offcut-observatory-sequence.jpg"><img src="assets/offcut-observatory-sequence.jpg" width="1284" height="504" loading="lazy" alt="Three stages of a collage. The piers and moon appear first, a fish is added next, and the final collage adds a deck, figures, and shells."></a>
-          <figcaption><em>The Tidal Observatory</em> by a Codex agent, after 12, 22, and 44 actions. <a href="https://github.com/jonathancwalker/offcut/blob/main/public/sources/CREDITS.md">Image credits</a></figcaption>
-        </figure>
-        <p>The part I like best happens near the end. The agent goes back and nudges the fins into place to close the gaps around the fish. You’d have a hard time spotting that revision in the finished image. It stopped after 44 of its 120 available actions. Replaying those actions reproduced the final PNG and SVG exactly.</p>
-      </section>
-
-      <section>
-        <h2>How models depict themselves</h2>
-        <p>In the gallery, I asked models to depict aspects of themselves. You can compare their responses to the same question, replay each collage, and read the notes the model left about its choices.</p>
-        <p>I’m still unsure how much to read into those notes. If a model gives a compelling account of why it chose a particular image, I want to see what happens when I change the available images or their order. Does it try to make the same thing out of different materials? Offcut lets me vary those conditions, hold the prompt and action limit fixed, and look for the choice again.</p>
-        <p class="source-notes"><a href="https://github.com/jonathancwalker/offcut/tree/main/experiments/003">Experiment record</a> · <a href="https://jonathancwalker.github.io/offcut/">Gallery and replays</a></p>
-      </section>
+      <p class="source-notes case-sources"><a href="https://github.com/jonathancwalker/offcut/tree/main/experiments/003">Experiment record and action log</a> · <a href="https://github.com/jonathancwalker/offcut/blob/main/public/sources/CREDITS.md">Image credits</a></p>
     </article>
     <nav class="case-footer" aria-label="Project navigation">
         <a href="index.html#projects">← All projects</a>

@@ -1,5 +1,3 @@
-const emailCopyLink = document.querySelector('.email-copy');
-
 async function copyEmailAddress(address) {
   try {
     await navigator.clipboard.writeText(address);
@@ -27,22 +25,21 @@ async function copyEmailAddress(address) {
   }
 }
 
-if (emailCopyLink) {
-  const label = emailCopyLink.querySelector('span');
-  const address = emailCopyLink.getAttribute('href').slice('mailto:'.length);
-  let restoreLabel;
+for (const button of document.querySelectorAll('button.email-copy[data-email]')) {
+  const status = button.nextElementSibling;
+  const address = button.dataset.email;
+  let clearStatus;
   let copying = false;
 
-  emailCopyLink.addEventListener('click', async (event) => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
+  button.addEventListener('click', async () => {
     if (copying) return;
 
+    clearTimeout(clearStatus);
+    status.textContent = '';
     copying = true;
     const copied = await copyEmailAddress(address);
     copying = false;
-    clearTimeout(restoreLabel);
-    label.textContent = copied ? 'copied!' : address;
-    if (copied) restoreLabel = setTimeout(() => { label.textContent = 'Email'; }, 1800);
+    status.textContent = copied ? 'Copied!' : `Copy manually: ${address}`;
+    if (copied) clearStatus = setTimeout(() => { status.textContent = ''; }, 2200);
   });
 }

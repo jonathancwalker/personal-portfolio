@@ -6,61 +6,37 @@
   <title>Assistive Technology Recommender · Jonathan Walker</title>
   <meta name="description" content="A recommendation engine that recommends computer-access devices based on someone’s description of their goal and functional limitation.">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="case-studies.css">
 </head>
 <body>
-  <main class="case">
+  <main class="case visual-case">
     <a class="back-link" href="index.html">← Jonathan Walker</a>
     <article>
       <header class="case-header">
         <h1>Assistive Technology Recommender</h1>
+        <p class="case-lead">At Craig Hospital, I saw how hard it can be to find the right device without access to an assistive technology specialist. I built a prototype that suggests three devices when you describe what you want to do on a computer and what’s making it difficult.</p>
       </header>
 
-      <section class="case-overview">
-        <h2>Summary</h2>
-        <p>I built a prototype that recommends three assistive devices for using a computer. You describe what you want to do and the functional limitation that makes it difficult.</p>
-      </section>
-
-      <section class="case-overview">
-        <h2>Motivation</h2>
-        <p>At Craig Hospital, I saw how hard it can be to find the right device without access to an assistive technology specialist. I wanted people to have a place to start even if they didn’t know what devices existed or what to search for.</p>
-      </section>
+      <figure class="case-hero">
+        <a href="assets/gnn-original-results.avif"><img src="assets/gnn-original-results.avif" width="989" height="390" alt="Original chart comparing random, popularity, and GraphSAGE top-three hit rates. GraphSAGE averaged 43.5% and had a standard deviation of 22.8 percentage points. Popularity averaged 29.1%."></a>
+        <figcaption>Original top-three results across 100 splits of fictional profiles. I counted a hit when one of the first three suggestions matched an assigned device. The GraphSAGE error bar shows a standard deviation of 22.8 percentage points.</figcaption>
+      </figure>
 
       <section>
-        <h2>Dataset</h2>
-        <p>For my deep learning course at Duke (CEE 690), I narrowed the search to 61 devices for computer access. I used GPT-4o to put the device descriptions in a consistent format and spot-checked them against the catalog.</p>
-        <p>The harder part was finding examples of people’s goals paired with devices that had worked for them. I didn’t have that data. I generated 348 fictional profiles with suggested device matches, keeping product names out of the profile descriptions. Otherwise, a model could do well just by picking out the name of the device.</p>
-        <figure>
-          <a href="assets/gnn-original-graph.avif"><img src="assets/gnn-original-graph.avif" width="1105" height="506" loading="lazy" alt="The original project’s graph of connections between example user profiles and assistive technology devices."></a>
-          <figcaption>Blue nodes are fictional profiles. Orange nodes are devices. Each line is a suggested match in the dataset.</figcaption>
+        <h2>The first split made it look much better</h2>
+        <p>On the first split, GraphSAGE hit 51.5% and the popularity baseline hit 19.1%. Across 100 splits, those averages were 43.5% and 29.1%. GraphSAGE’s hit rate varied enough across splits that I couldn’t conclude it reliably beat the baseline.</p>
+        <figure class="case-chart">
+          <a href="assets/gnn-original-graph.avif"><img src="assets/gnn-original-graph.avif" width="1105" height="506" loading="lazy" alt="Original GraphSAGE project diagram with blue fictional profile nodes, orange device nodes, and connections for suggested matches."></a>
+          <figcaption>I paired 348 fictional profiles with suggestions from a catalog of 61 devices. Each line is a suggested match. For the test, I held out whole profiles and removed every link to their devices.</figcaption>
         </figure>
       </section>
 
       <section>
-        <h2>Model design</h2>
-        <p>I wanted to see whether knowing which devices had been matched to people with similar needs would help with a new recommendation. I used Sentence-BERT to encode the descriptions and trained a two-layer graph neural network, GraphSAGE, to distinguish assigned matches from randomly sampled pairs with no link. I ranked devices by cosine similarity to the new profile.</p>
-        <p>For the test, I held out whole profiles and removed every link to their devices. Leaving even one match in the graph would give the model information I wouldn’t have when someone first described their goal and limitation.</p>
-        <p>For a fictional gamer with limited movement, the model suggested an eye tracker, a mouth-operated joystick, and a set of adaptive switches. Those are three very different ways to play. I’d want to know which controls the game requires and which movements the person can comfortably repeat before narrowing it down any further.</p>
+        <h2>I’d want to see which devices people keep using</h2>
+        <p>I could check whether the model recovered a match I’d generated. I’d ask people and their specialists which devices they tried, which ones they kept using, and what made them rule the others out.</p>
       </section>
 
-      <section>
-        <h2>Evaluation</h2>
-        <p>I counted a recommendation as a hit if at least one assigned device appeared in the top three. For comparison, I tried giving everyone the three most common devices in the training set. When the results changed substantially depending on which profiles I held out, I repeated the comparison across 100 splits.</p>
-        <ul>
-          <li><strong>First split.</strong> 51.5% for GraphSAGE and 19.1% for popularity.</li>
-          <li><strong>Average across 100 splits.</strong> 43.5% for GraphSAGE and 29.1% for popularity.</li>
-        </ul>
-        <figure>
-          <a href="assets/gnn-original-results.avif"><img src="assets/gnn-original-results.avif" width="989" height="390" loading="lazy" alt="Original top-three results chart comparing random, popularity, and GraphSAGE, with a wide error bar for GraphSAGE."></a>
-          <figcaption>Across 100 splits, GraphSAGE’s top-three hit rate had a standard deviation of 22.8 percentage points.</figcaption>
-        </figure>
-        <p>The initial 32-point lead fell to 14 points on average. GraphSAGE’s scores varied so much across splits that I couldn’t conclude it reliably beat the popularity baseline. There’s also a limit to what I was measuring here. I could check whether the model recovered a match I’d generated, but I had no record of anyone trying the device.</p>
-      </section>
-
-      <section>
-        <h2>What I’d test next</h2>
-        <p>I’d compare the graph with a simpler search over device descriptions. I’d ask people and their specialists which devices they tried, which ones they kept using, and why they ruled the others out. Knowing that a switch was hard to mount or tiring to use would make the next recommendation a lot more useful.</p>
-        <p class="source-notes"><a href="https://www.fromjonathan.com/portfolio-pages/gnn-at-rec-engine">Original project write-up</a></p>
-      </section>
+      <p class="source-notes case-sources"><a href="https://www.fromjonathan.com/portfolio-pages/gnn-at-rec-engine">Original project write-up</a></p>
     </article>
     <nav class="case-footer" aria-label="Project navigation">
         <a href="index.html#projects">← All projects</a>
