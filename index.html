@@ -6,6 +6,8 @@
   <title>Jonathan Walker</title>
   <meta name="description" content="Selected projects by Jonathan Walker in AI evaluation, product safety, and assistive technology.">
   <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="homepage.css">
+  <script src="experience-cards.js" defer></script>
   <script src="portrait.js" defer></script>
   <script src="email-copy.js" defer></script>
 </head>
@@ -18,73 +20,137 @@
         </a>
         <h1>Jonathan Walker</h1>
       </div>
-      <div class="intro-letter">
-        <p>I’m Jonathan, an AI engineer at the NBA and a Duke Engineering grad student. I think a lot about humanity’s relationship with technology and how we steer it well, as AI increasingly integrates into our lives.</p>
-        <p>I believe human well-being should be the fundamental objective of the machines we build. Tech should give us the clarity to make good decisions for ourselves, the time and attention to sustain meaningful relationships, and more room to live well. I see this as an <strong>unalienable</strong> right.</p>
-        <p>I hope you’ll join me in this.</p>
-        <p class="intro-signature">from, jonathan</p>
+      <div class="opening-experience">
+        <p class="opening-line">I build and evaluate AI <span class="current-role">at the <a class="employer nba" href="experience.html#nba" data-card="nba-card"><span class="employer-label">NBA</span></a>.</span></p>
+        <div class="intro-letter">
+          <p>I believe technology should promote human flourishing. The tools we build should protect our agency and guard against exploitation. Tech should give us the clarity to make good decisions for ourselves, the time and attention to sustain meaningful relationships, and more room to live well. I see this as an <strong>unalienable</strong> right.</p>
+        </div>
+        <div class="opening-context">
+          <p class="prior-work">Previously at <span class="pill-ending"><a class="employer microsoft" href="experience.html#microsoft-xbox" data-card="xbox-card">Microsoft Xbox</a>,</span> with contract work for <span class="pill-ending"><a class="employer meta" href="experience.html#meta-reality-labs" data-card="reality-card">Meta Reality Labs</a>.</span></p>
+          <p>I’m also studying at <span class="pill-ending"><a class="employer duke" href="experience.html#education" data-card="duke-card">Duke Engineering</a>.</span></p>
+        </div>
       </div>
+      <section class="experience-card" id="nba-card" popover aria-labelledby="nba-card-title" hidden>
+        <h2 id="nba-card-title">NBA</h2>
+        <p class="experience-card-role">AI Software Engineer · October 2026–present</p>
+        <p>I started as an engineering intern, moved into AI product evaluations, and now build AI tools as a software engineer.</p>
+        <a href="experience.html#nba">Full experience <span aria-hidden="true">→</span></a>
+      </section>
+      <section class="experience-card" id="xbox-card" popover aria-labelledby="xbox-card-title" hidden>
+        <h2 id="xbox-card-title">Microsoft Xbox</h2>
+        <p class="experience-card-role">AI Product Manager Intern · Summer 2025</p>
+        <p>I co-organized an inclusive design sprint with disabled gamers and helped reduce the cost of the Xbox Adaptive Controller by 20%.</p>
+        <a href="experience.html#microsoft-xbox">Full experience <span aria-hidden="true">→</span></a>
+      </section>
+      <section class="experience-card" id="reality-card" popover aria-labelledby="reality-card-title" hidden>
+        <h2 id="reality-card-title">Meta Reality Labs</h2>
+        <p class="experience-card-role">Inclusive Co-Design Expert · October 2023</p>
+        <p>I assessed VR accessibility with designers, researchers, and engineers, and turned user interviews into design recommendations.</p>
+        <a href="experience.html#meta-reality-labs">Full experience <span aria-hidden="true">→</span></a>
+      </section>
+      <section class="experience-card" id="duke-card" popover aria-labelledby="duke-card-title" hidden>
+        <h2 id="duke-card-title">Duke University</h2>
+        <p class="experience-card-role">Engineering student · 2022–present</p>
+        <p>I’m pursuing a master’s in Design and Technology Innovation alongside a self-designed engineering degree in Intelligent Machines and Human-Centered Product Design.</p>
+        <a href="experience.html#education">Education details <span aria-hidden="true">→</span></a>
+      </section>
       <nav class="home-links" aria-label="Contact and résumé">
         <a class="email-copy" href="mailto:Jonathan@FromJonathan.com"><span aria-live="polite">Email</span></a>
         <a href="assets/jonathan-walker-resume.pdf">Résumé</a>
         <a href="https://www.linkedin.com/in/jonathancwalker-/">LinkedIn</a>
       </nav>
-      <nav class="home-links home-section-links" aria-label="Jump to a section">
-        <a href="#experience">#experience</a>
-        <a href="#education">#education</a>
-        <a href="#writing">#writing</a>
-      </nav>
     </header>
 
     <section class="home-section" id="projects" aria-labelledby="project-list-title">
-      <h2 id="project-list-title">Selected projects</h2>
-      <ul class="project-grid" role="list">
+      <h2 id="project-list-title">Selected work</h2>
+      <ul class="project-grid study-work" role="list">
         <li>
           <a class="project-card" href="turnlens.html">
-            <span class="project-title">TurnLens</span>
-            <span class="project-description">A Chrome extension and benchmark for spotting when an AI assistant may be steering your decisions and exhibiting problematic behavior in real time.</span>
+            <span class="project-thumbnail project-thumbnail-turnlens">
+              <img src="assets/turnlens-transcript.png" width="814" height="650" loading="lazy" alt="A scripted chat with a highlighted assistant reply">
+              <img src="assets/turnlens-sidebar.png" width="360" height="550" loading="lazy" alt="TurnLens sidebar with its findings and supporting quote">
+            </span>
+            <span class="project-copy">
+              <span class="project-title">TurnLens</span>
+              <span class="project-description">A Chrome extension and benchmark for spotting when an AI assistant steers or pressures you.</span>
+            </span>
           </a>
         </li>
         <li>
           <a class="project-card" href="ad-lens.html">
-            <span class="project-title">Ad Lens</span>
-            <span class="project-description">A Chrome extension that points out how an ad’s wording/design try to persuade you.</span>
+            <span class="project-thumbnail project-thumbnail-top">
+              <img src="assets/ad-lens-live-reading.jpg" width="1220" height="920" loading="lazy" alt="Ad Lens analyzes a captured ad next to the original recipe page">
+            </span>
+            <span class="project-copy">
+              <span class="project-title">Ad Lens</span>
+              <span class="project-description">A Chrome extension that shows how ads use words and design to persuade.</span>
+            </span>
           </a>
         </li>
         <li>
           <a class="project-card" href="product-safety.html">
-            <span class="project-title">Product Safety Engine</span>
-            <span class="project-description">A search engine built on 10,000+ Consumer Product Safety Commission recalls to show how products similar to the one a team is building have failed in the past.</span>
+            <span class="project-thumbnail project-thumbnail-top">
+              <img src="assets/product-safety-search.jpg" width="1280" height="720" loading="lazy" alt="Product Safety Engine search with a chart of playground hazards">
+            </span>
+            <span class="project-copy">
+              <span class="project-title">Product Safety Engine</span>
+              <span class="project-description">Search 10,000+ recalls to see how products like yours have failed.</span>
+            </span>
           </a>
         </li>
         <li>
           <a class="project-card" href="offcut.html">
-            <span class="project-title">Offcut</span>
-            <span class="project-description">A constrained agent environment to understand model reasoning and creativity along a multi-turn horizon.</span>
+            <span class="project-thumbnail project-thumbnail-sequence">
+              <img src="assets/offcut-observatory-sequence.jpg" width="1284" height="504" loading="lazy" alt="Three stages of the Tidal Observatory collage">
+            </span>
+            <span class="project-copy">
+              <span class="project-title">Offcut</span>
+              <span class="project-description">Watch AI agents make collages from found images and replay every cut and revision.</span>
+            </span>
           </a>
         </li>
         <li>
           <a class="project-card" href="plainer.html">
-            <span class="project-title">Plainer</span>
-            <span class="project-description">A tool to decompose dense privacy policies into individual claims in plain language, so we can understand what data practices we’re agreeing to.</span>
+            <span class="project-thumbnail project-thumbnail-claim">
+              <img src="assets/privacy-planner-claim.png" width="1080" height="960" loading="lazy" alt="A Plainer card summarizes a claim from a privacy policy">
+            </span>
+            <span class="project-copy">
+              <span class="project-title">Plainer</span>
+              <span class="project-description">Turns privacy policies into plain-language claims you can check against the source.</span>
+            </span>
           </a>
         </li>
         <li>
           <a class="project-card" href="gnn.html">
-            <span class="project-title">Assistive Technology Recommender</span>
-            <span class="project-description">A recommendation engine that recommends computer-access devices based on someone’s description of their goal and functional limitation.</span>
+            <span class="project-thumbnail">
+              <img src="assets/gnn-original-graph.avif" width="1105" height="506" loading="lazy" alt="User and device nodes connected in the assistive technology graph">
+            </span>
+            <span class="project-copy">
+              <span class="project-title">Assistive Technology Recommender</span>
+              <span class="project-description">Recommends computer-access devices based on what people want to do and what gets in the way.</span>
+            </span>
           </a>
         </li>
         <li>
           <a class="project-card" href="pillstamp.html">
-            <span class="project-title">PillStamp</span>
-            <span class="project-description">A palm-operated blister-pack opener designed for people with limited grip strength.</span>
+            <span class="project-thumbnail">
+              <img src="assets/pillstamp-cad.avif" width="1744" height="823" loading="lazy" alt="Assembled and exploded CAD views of the PillStamp opener">
+            </span>
+            <span class="project-copy">
+              <span class="project-title">PillStamp</span>
+              <span class="project-description">A palm-operated blister-pack opener for people with limited grip strength.</span>
+            </span>
           </a>
         </li>
         <li>
           <a class="project-card" href="mm-cv-sorter.html">
-            <span class="project-title">M&amp;M Sorter</span>
-            <span class="project-description">A CV-based Plinko board with motorized chutes to route M&amp;Ms by kind (b/c why not?).</span>
+            <span class="project-thumbnail">
+              <img src="assets/mm-sorter-prototype.png" width="1000" height="563" loading="lazy" alt="Tabletop M&amp;M sorter with foam-core chutes and separate catch bins">
+            </span>
+            <span class="project-copy">
+              <span class="project-title">M&amp;M Sorter</span>
+              <span class="project-description">A computer-vision Plinko board that sorts M&amp;Ms by type. Because why not?</span>
+            </span>
           </a>
         </li>
       </ul>
@@ -101,72 +167,18 @@
       </ul>
     </section>
 
-    <section class="home-section" id="experience" aria-labelledby="experience-title">
-      <h2 id="experience-title">Experience</h2>
-      <dl class="timeline-list">
-        <div>
-          <dt>NBA</dt>
-          <dd>
-            <ul class="timeline-items" role="list">
-              <li class="dated-row"><span>AI Software Engineer (current)</span><span class="timeline-date"><time datetime="2026-10">Oct 2026</time>–Present</span></li>
-              <li class="dated-row"><span>Analyst, AI Product Evals</span><span class="timeline-date"><time datetime="2026-08">Aug</time>–<time datetime="2026-10">Oct 2026</time></span></li>
-              <li class="dated-row"><span>AI Engineer Intern</span><span class="timeline-date"><time datetime="2026-06">Jun</time>–<time datetime="2026-08">Aug 2026</time></span></li>
-            </ul>
-          </dd>
+    <footer class="home-section closing-note" aria-label="Closing note">
+      <details class="closing-envelope">
+        <summary class="envelope-trigger">
+          <span class="envelope-illustration" aria-hidden="true"></span>
+          <span>A note from Jonathan <span class="envelope-arrow" aria-hidden="true">↓</span></span>
+        </summary>
+        <div class="closing-letter">
+          <p>Working on something that helps people live well with technology? <a href="mailto:Jonathan@FromJonathan.com">I’d love to hear about it.</a></p>
+          <p class="closing-signature">from, jonathan</p>
         </div>
-        <div>
-          <dt>Microsoft · Xbox</dt>
-          <dd class="dated-row">
-            <span>AI Product Manager Intern</span>
-            <span class="timeline-date"><time datetime="2025-05">May</time>–<time datetime="2025-08">Aug 2025</time></span>
-          </dd>
-        </div>
-        <div>
-          <dt>Craig Hospital</dt>
-          <dd class="dated-row">
-            <span>Human-Centered Design Engineer Intern</span>
-            <span class="timeline-date"><time datetime="2024-06">Jun</time>–<time datetime="2024-08">Aug 2024</time></span>
-          </dd>
-        </div>
-        <div>
-          <dt>Meta · Reality Labs</dt>
-          <dd class="dated-row">
-            <span>Inclusive Co-Design Expert, contract</span>
-            <time class="timeline-date" datetime="2023-10">Oct 2023</time>
-          </dd>
-        </div>
-      </dl>
-    </section>
-
-    <section class="home-section" id="education" aria-labelledby="education-title">
-      <h2 id="education-title">Education</h2>
-      <dl class="timeline-list">
-        <div>
-          <dt>Duke University</dt>
-          <dd>
-            <ul class="timeline-items" role="list">
-              <li class="dated-row">
-                <div>
-                  <div><strong>MEng</strong> (full tuition)</div>
-                  <div class="degree-details">Design and Technology Innovation</div>
-                </div>
-                <span class="timeline-date"><time datetime="2026-08">Aug 2026</time>–<time datetime="2027-12">Dec 2027</time> (expected)</span>
-              </li>
-              <li class="dated-row">
-                <div>
-                  <div><strong>BSE</strong> (self-designed)</div>
-                  <div class="degree-details">
-                    <div>Intelligent Machines and Human-Centered Product Design</div>
-                    <div>Robertson Scholar (merit full ride)</div>
-                  </div>
-                </div>
-                <span class="timeline-date"><time datetime="2022-08">Aug 2022</time>–<time datetime="2027-05">May 2027</time> (expected)</span>
-              </li>
-            </ul>
-          </dd>
-        </div>
-      </dl>
-    </section>
+      </details>
+    </footer>
   </main>
   <dialog class="portrait-dialog" aria-label="Portrait of Jonathan Walker">
     <div class="portrait-dialog-content">
