@@ -272,3 +272,29 @@
   margin-top: .52rem;
   font-size: .84rem;
 }
+
+.featured-turnlens { grid-column: 1 / -1; }
+.featured-turnlens h3 { margin: 0; font-weight: 400; }
+.featured-turnlens .project-title { font-size: 1.43rem; }
+.featured-turnlens .project-copy { align-self: center; padding: 1rem; }
+.featured-demo { display: inline-block; margin-top: .65rem; font-size: .9rem; }
+
+@media (min-width: 670px) {
+  .featured-turnlens .project-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  }
+
+  .featured-turnlens .project-thumbnail {
+    aspect-ratio: auto;
+    min-height: 13rem;
+    max-height: 14rem;
+    border-bottom: 0;
+    border-inline-end: 1px solid var(--rule);
+  }
+
+  .featured-turnlens .project-thumbnail img:first-child {
+    object-fit: contain;
+    background: #fff;
+  }
+}

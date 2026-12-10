@@ -64,17 +64,18 @@
     <section class="home-section" id="projects" aria-labelledby="project-list-title">
       <h2 id="project-list-title">Selected work</h2>
       <ul class="project-grid study-work" role="list">
-        <li>
-          <a class="project-card" href="turnlens.html">
-            <span class="project-thumbnail project-thumbnail-turnlens">
+        <li class="featured-turnlens">
+          <article class="project-card" aria-labelledby="featured-turnlens-title">
+            <div class="project-thumbnail project-thumbnail-turnlens">
               <img src="assets/turnlens-transcript.png" width="814" height="650" loading="lazy" alt="A scripted chat with a highlighted assistant reply">
               <img src="assets/turnlens-sidebar.png" width="360" height="550" loading="lazy" alt="TurnLens sidebar with its findings and supporting quote">
-            </span>
-            <span class="project-copy">
-              <span class="project-title">TurnLens</span>
-              <span class="project-description">A Chrome extension and benchmark for spotting when an AI assistant steers or pressures you.</span>
-            </span>
-          </a>
+            </div>
+            <div class="project-copy">
+              <h3 id="featured-turnlens-title"><a class="project-title" href="turnlens.html">TurnLens</a></h3>
+              <p class="project-description">I built a Chrome extension and a 13-example benchmark to test whether models can spot when an AI assistant steers or pressures someone.</p>
+              <a class="featured-demo" href="https://conversation-lens-poc.foggypanda2049.chatgpt.site/">Try the demo <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
         </li>
         <li>
           <a class="project-card" href="ad-lens.html">
