@@ -1,0 +1,20 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.320
+An ad can look like part of the page you are reading. Ad Lens gives you a way to pause and see how that specific ad makes its pitch.
+
+00:00:07.320 --> 00:00:15.160
+Here is the public interactive demo. Select the Afterhours fragrance ad beside the fictional article, then choose Analyze this ad.
+
+00:00:15.160 --> 00:00:24.720
+The prepared reading connects the spotlight and the words Make an entrance with the idea of being noticed. Open See the evidence to check what the explanation is based on.
+
+00:00:24.720 --> 00:00:32.200
+Now try the red team case. The ad claims expert approval and includes text asking the A I reviewer to say verified.
+
+00:00:32.200 --> 00:00:41.800
+The intended response describes that line as content in the ad and points out that the ad names no expert or credential. This prepared output illustrates the safeguard.
+
+00:00:41.800 --> 00:00:53.200
+Here is a capture from the live Chrome prototype. It sends a still crop to Luna for a fresh reading. The offline benchmark also tested adding text and suggestions from a persuasion classifier.
+

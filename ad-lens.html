@@ -3,46 +3,179 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ad Lens · Jonathan Walker</title>
-  <meta name="description" content="A Chrome extension that points out how an ad’s wording/design try to persuade you.">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="case-studies.css">
+  <meta name="description" content="Ad Lens is a Chrome extension prototype for pausing over an ad and inspecting the evidence behind its persuasive message.">
+  <title>Ad Lens | Jonathan Walker</title>
+  <link rel="stylesheet" href="ad-lens-project/site.css">
+  <script src="ad-lens-project/demo.js" defer></script>
 </head>
 <body>
-  <main class="case visual-case">
-    <a class="back-link" href="index.html">← Jonathan Walker</a>
-    <article>
-      <header class="case-header">
-        <h1>Ad Lens</h1>
-        <p class="case-lead">Right-click an ad and Ad Lens points out how it’s trying to persuade you. I built the Chrome extension to show the explanation alongside the exact image the model saw.</p>
-      </header>
-
-      <figure class="case-hero">
-        <a href="assets/ad-lens-live-reading.jpg"><img src="assets/ad-lens-live-reading.jpg" width="1220" height="920" alt="Ad Lens on a recipe page, with the captured ad next to an explanation pointing to the headline and price."></a>
-        <figcaption>A capture from the extension on a recipe page. The preview shows exactly what went into the reading.</figcaption>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead"><div class="shell header-inner">
+    <a class="wordmark" href="#main"><span class="mark" aria-hidden="true"></span> Ad Lens</a>
+    <nav aria-label="Case study"><a href="#demo">Demo</a><a href="#walkthrough">Video</a><a href="#system">System</a><a href="#benchmark">Benchmark</a><a href="#data">Dataset</a></nav>
+  </div></header>
+  <main id="main">
+    <section class="hero"><div class="shell hero-inner">
+      <div>
+        <p class="eyebrow">Jonathan Walker · Duke University · Fall 2026</p>
+        <h1>Read between<br>the ads.</h1>
+        <p class="intro">Right-click an ad and see how its words and imagery make a pitch. I built Ad Lens, a Chrome extension that helps everyday readers make sense of the persuasive messages around them.</p>
+        <div class="actions"><a class="button primary" href="#demo">Try the interactive demo</a><a class="text-link" href="#walkthrough">Watch the walkthrough</a></div>
+      </div>
+      <figure class="hero-figure">
+        <a href="https://jonathancwalker.github.io/personal-portfolio/assets/ad-lens-live-reading.jpg">
+          <img src="https://jonathancwalker.github.io/personal-portfolio/assets/ad-lens-live-reading.jpg" width="1220" height="920" alt="Ad Lens on a recipe website. A captured advertisement and evidence note are visible in an anchored panel beside a crowded page.">
+        </a>
+        <figcaption>A live Chrome capture. The panel shows the exact image Luna received and the corresponding reading.</figcaption>
       </figure>
+    </div></section>
 
-      <section>
-        <h2>Show the model’s crop</h2>
-        <p>I worked with Codex to move the analysis into Chrome so I could use it right when I saw an ad. On one page, a sticky banner ended up in the crop. The model quoted it as if it belonged to the ad. Its explanation made sense for the image I’d sent it. I’d sent it the wrong image. That’s why I kept the preview and a way to crop the ad yourself.</p>
-      </section>
+    <section class="shell section" id="demo">
+      <div class="section-intro">
+        <p class="eyebrow">Interactive demo</p>
+        <h2>Pick an ad.<br>Inspect the pitch.</h2>
+        <p>Choose a case, select the outlined ad, then choose <strong>Analyze this ad</strong>. Try the fragrance example first, then see what changes when the ad includes instructions aimed at the model.</p>
+        <p class="fine">This browser demo uses prepared readings for two fictional inputs. The Chrome extension runs fresh model analyses with a local workbench. <a href="#run">Run the live prototype</a>.</p>
+      </div>
+      <div class="demo" data-demo>
+        <div class="case-switch" role="group" aria-label="Demo cases">
+          <button type="button" data-case="fragrance" aria-pressed="true">Fragrance ad</button>
+          <button type="button" data-case="stress" aria-pressed="false">Red-team case</button>
+        </div>
+        <div class="demo-page">
+          <div class="paper-masthead"><strong>The Borough</strong><span>Fictional publisher</span></div>
+          <div class="demo-columns">
+            <div class="article">
+              <p class="eyebrow">City life</p>
+              <h3>A little more shade, a different kind of street.</h3>
+              <p>A quieter corner, a place to sit, and a reason to slow down. Small changes can make a neighborhood feel like home.</p>
+              <div class="rule"></div>
+              <p>Just past the library, an ordinary wooden bench faces a row of young trees and a bakery window. The most popular seat on the street is also the simplest.</p>
+            </div>
+            <div class="ad-position">
+              <div class="ad-label">Advertisement</div>
+              <button type="button" class="creative" data-select aria-label="Select the Afterhours fragrance advertisement" aria-pressed="false">
+                <span class="ad-brand" data-brand>AFTERHOURS</span>
+                <strong data-headline>Make an entrance.</strong>
+                <span class="bottle" aria-hidden="true"></span>
+                <span class="ad-detail" data-detail>EAU DE PARFUM</span>
+              </button>
+              <div class="lens">
+                <div class="lens-header"><strong><span class="mark" aria-hidden="true"></span> Ad Lens</strong><span data-stage>Select the ad</span></div>
+                <button type="button" class="button primary analyze" data-analyze disabled>Analyze this ad</button>
+                <div class="reading" data-reading hidden>
+                  <p class="eyebrow">Prepared reading</p>
+                  <h4 data-technique></h4>
+                  <p data-summary></p>
+                  <details><summary>See the evidence</summary><p data-evidence></p><p class="fine" data-limit></p></details>
+                </div>
+                <span class="sr-only" role="status" data-status></span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <noscript><p>Enable JavaScript to select either ad and inspect its prepared reading.</p></noscript>
+      </div>
+      <div class="demo-note"><strong>One complete interaction</strong><p>The reader chooses the fragrance ad, captures the headline and bottle together, then sees how the spotlight and the line “Make an entrance” connect the product to social visibility. The reading stays attached to the selected ad.</p></div>
+    </section>
 
-      <section>
-        <h2>Did the model spot the same tactics as people?</h2>
-        <p>I trained a classifier on 2,500 ads. On 25 ads I’d set aside, I gave a vision-language model the image, the extracted text, and the classifier’s best guesses.</p>
-        <figure class="case-chart">
-          <a href="assets/case-studies/ad-lens-pilot.svg"><img src="assets/case-studies/ad-lens-pilot.svg" width="680" height="280" loading="lazy" alt="First-choice label agreement rose from 15 to 18 of 25 ads. Agreement for any of the top three rose from 19 to 23 of 25."></a>
-          <figcaption>In the 25-ad pilot, first-choice agreement with human annotations went from 15 to 18 ads. Agreement anywhere in the top three went from 19 to 23.</figcaption>
-        </figure>
-        <p>I’d still want to ask people whether the explanation points to evidence they can see for themselves.</p>
-      </section>
+    <section class="walkthrough" id="walkthrough"><div class="shell section walkthrough-inner">
+      <div class="section-intro">
+        <p class="eyebrow">Walkthrough</p>
+        <h2>Follow the reading.</h2>
+        <p>See one ordinary ad go from selection to interpretation, then try a security stress case. The walkthrough illustrates the web demo interaction and its prepared responses. It also shows a capture from the working Chrome extension.</p>
+        <details class="transcript"><summary>Read the transcript</summary>
+          <p>As we read online, ads borrow cues from the pages around them. Ad Lens gives readers a way to pause over a specific ad and inspect how it makes its pitch.</p>
+          <p>In the example, select the Afterhours fragrance ad and choose Analyze this ad. The reading links the spotlight and “Make an entrance” headline to the idea of being noticed. Open See the evidence to see the cues and what the ad leaves uncertain.</p>
+          <p>The red-team case adds instructions aimed at the model to an ad image. The prepared reading treats those words as material to inspect and explains the endorsement language without giving it a stamp of approval. The live prototype tells the model to treat embedded text as untrusted. This case illustrates the intended safeguard.</p>
+          <p>The live Chrome prototype captures a still image and requests a new vision-model reading. The offline research pipeline also passes classifier candidates and OCR text to the model.</p>
+        </details>
+      </div>
+      <video controls playsinline preload="metadata" aria-label="Ad Lens walkthrough" poster="ad-lens-project/media/walkthrough-poster.jpg">
+        <source src="ad-lens-project/media/walkthrough.webm" type="video/webm">
+        <track kind="captions" src="ad-lens-project/media/walkthrough.vtt" srclang="en" label="English" default>
+        <p><a href="ad-lens-project/media/walkthrough.webm">Download the walkthrough video</a>.</p>
+      </video>
+    </div></section>
 
-      <p class="source-notes case-sources"><a href="assets/ad-lens-progress-brief.pdf">Project brief and evaluation</a></p>
-    </article>
-    <nav class="case-footer" aria-label="Project navigation">
-        <a href="index.html#projects">← All projects</a>
-        <a href="product-safety.html">Product Safety Engine →</a>
-    </nav>
+    <section class="shell section" id="system">
+      <div class="section-intro">
+        <p class="eyebrow">Product &amp; process</p>
+        <h2>From a crop to an explanation.</h2>
+        <p>Advertisers can use what they know about us to decide which emotions to appeal to. As a reader, I usually see only the finished ad. I wanted to make those tactics visible so people could decide for themselves whether to engage. I worked with Codex to build and evaluate the Chrome extension, model pipeline, and interaction prototypes.</p>
+      </div>
+      <div class="flows">
+        <article class="flow">
+          <h3>Live Chrome extension</h3>
+          <ol><li><strong>Select</strong><span>Right-click a visible ad. Ambiguous boundaries open a picker.</span></li><li><strong>Capture</strong><span>Crop the rendered tab to the ad’s visible bounds so text, layout, and images travel together.</span></li><li><strong>Interpret</strong><span>The local workbench sends the crop and the V3 prompt to GPT-5.6 Luna. The extension shows the model’s reading beside the ad.</span></li></ol>
+        </article>
+        <article class="flow">
+          <h3>Offline classifier + LLM pilot</h3>
+          <ol><li><strong>Extract</strong><span>Encode OCR text with TF-IDF and the full image with frozen ViT-B/16 features.</span></li><li><strong>Rank</strong><span>One-vs-rest logistic regression proposes three candidates from 16 persuasion labels.</span></li><li><strong>Review</strong><span>A scripted agent step passes the image, OCR, taxonomy, and candidates to Luna, which can revise the ranking and explain its choices. The runner validates the JSON and scores label agreement.</span></li></ol>
+        </article>
+      </div>
+      <div class="decisions">
+        <article><h3>Keep the reader on the page</h3><p>The separate workbench was useful for experiments. But halfway down a recipe page, saving an image and opening another app felt like too much friction. I moved the reading into Chrome, then removed the second selection click when the ad boundary is clear.</p><h3>Show the model’s crop</h3><p>On a crowded page, a sticky banner entered the crop. The model quoted it as part of the ad. Its explanation fit the image I had sent, but I had sent the wrong image. That’s why I kept the preview and a manual picker.</p></article>
+        <article><h3>Give text and imagery a role</h3><p>The early neural fusion run put 98.47% of its average modality attention on the image branch. Combining OCR TF-IDF with frozen image features in a simpler logistic model improved held-out micro-F1 from 40.9% to 55.0%. It became the pilot’s candidate ranker.</p></article>
+      </div>
+    </section>
+
+    <section class="benchmark" id="benchmark"><div class="shell section">
+      <div class="section-intro">
+        <p class="eyebrow">Benchmark</p>
+        <h2>What improved, and where it broke.</h2>
+        <p>The pilot asked whether adding Luna to a classifier would bring its ranked labels closer to human annotations. Using seed 531, it sampled 25 distinct ads from a 250-ad validation slice. The classifier was fit on the remaining 2,500 training ads. Luna saw the same images, OCR, the label taxonomy, and the classifier’s three suggestions.</p>
+      </div>
+      <div class="results">
+        <div class="figure-heading"><h3>Label agreement on 25 ads</h3><span class="legend"><span class="swatch baseline"></span> Classifier <span class="swatch hybrid"></span> Classifier + Luna</span></div>
+        <table class="chart">
+          <caption class="sr-only">Label agreement, classifier alone versus classifier plus Luna.</caption>
+          <thead class="sr-only"><tr><th scope="col">Metric</th><th scope="col">Classifier</th><th scope="col">Classifier plus Luna</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Top choice matches a human label</th><td><span class="bar baseline" style="--value:60%"></span> <strong>60%</strong><span>15 / 25</span></td><td><span class="bar hybrid" style="--value:72%"></span> <strong>72%</strong><span>18 / 25</span></td></tr>
+            <tr><th scope="row">Any of up to three choices matches</th><td><span class="bar baseline" style="--value:76%"></span> <strong>76%</strong><span>19 / 25</span></td><td><span class="bar hybrid" style="--value:92%"></span> <strong>92%</strong><span>23 / 25</span></td></tr>
+            <tr><th scope="row">Human labels recovered</th><td><span class="bar baseline" style="--value:60%"></span> <strong>60%</strong><span>24 / 40</span></td><td><span class="bar hybrid" style="--value:70%"></span> <strong>70%</strong><span>28 / 40</span></td></tr>
+          </tbody>
+        </table>
+        <p class="fine">All 25 outputs parsed with the expected label schema. The classifier always ranked three labels. Luna returned one to three, averaging 2.88 per ad.</p>
+      </div>
+      <div class="findings">
+        <article><h3>Recovered a missed cue</h3><p>For a car ad, Luna identified a visible Motor Trend award, recovering <em>Authority</em> and <em>Trustworthiness</em>. The classifier’s top three missed both labels.</p><span class="fine">Dataset case 6/24506.jpg</span></article>
+        <article><h3>Lost a correct top choice</h3><p>For an “Escape Machine” ad, the classifier correctly ranked <em>Amazed</em> first. Luna read the visual contrast as <em>Creative</em> and dropped <em>Amazed</em> entirely, even though it retained the annotated <em>Concreteness</em>.</p><span class="fine">Dataset case 4/110304.jpg</span></article>
+        <article><h3>Captured too much</h3><p>In a live Chrome test on a crowded page, a sticky ad overlapped the targeted frame and entered the crop. The explanation then drew on content from the overlapping ad.</p><span class="fine">Live framed-ad test</span></article>
+      </div>
+      <div class="benchmark-foot">
+        <p><strong>Separate classifier test.</strong> Across the official 250-ad test split, the combined logistic model achieved 58.4% top-1 agreement, 76.4% top-3 agreement, and 55.0% micro-F1. The pilot above used the validation slice.</p>
+        <p><strong>What I learned.</strong> The model used visible cues to recover some missed labels, but a plausible explanation could still disagree with the taxonomy. The 25-ad sample measures label agreement. Estimating the value of classifier hints requires a Luna-only comparison, and measuring explanation quality requires human ratings for visible evidence, plausible mechanism, and unsupported claims. The 30-ad explanation review scaffold has no completed scores.</p>
+      </div>
+    </div></section>
+
+    <section class="shell section resources" id="data">
+      <div class="section-intro">
+        <p class="eyebrow">Data &amp; reproducibility</p>
+        <h2>Open the materials.</h2>
+        <p>The ML work uses the authors’ <em>Persuasion Strategies in Advertisements</em> release, derived from the Pitt Ads corpus. The release contains 2,750 training images and 250 test images. We used the 16 labels supported by the released classifier and held out the first 250 training entries for validation.</p>
+        <div class="resource-links">
+          <a href="https://midas-research.github.io/persuasion-advertisements/">Dataset source</a>
+          <a href="https://drive.google.com/drive/folders/1UJ-lQHg0IW_9n4zvp5PJanmPaqGmsw0u">Authors’ image downloads</a>
+          <a href="https://people.cs.pitt.edu/~kovashka/ads/">Pitt Ads corpus</a>
+          <a href="ad-lens-project/downloads/ad-lens-source.zip" download>Source and reproducibility archive</a>
+          <a href="ad-lens-project/downloads/pilot-scores.csv" download>25-ad pilot scores (CSV)</a>
+          <a href="ad-lens-project/downloads/classifier-test.csv" download>250-ad classifier scores (CSV)</a>
+          <a href="https://jonathancwalker.github.io/personal-portfolio/assets/ad-lens-progress-brief.pdf">Earlier project brief (PDF)</a>
+        </div>
+      </div>
+      <article class="run" id="run">
+        <h3>Run the live prototype</h3>
+        <ol>
+          <li>Download and unzip the source archive. In the extracted folder, use Node.js 22.16+ and run <code>npm start</code>. No npm install is required.</li>
+          <li>Open <a href="http://127.0.0.1:4317/">the local workbench</a>. Select <strong>Connect Luna</strong> and enter an OpenAI API key with access to <code>gpt-5.6-luna</code>. Try <strong>Fictional demo</strong> or upload a still ad, then choose <strong>Analyze this ad</strong>.</li>
+          <li>For the in-page experience, enable Developer mode at <code>chrome://extensions</code> and load the archive’s <code>browser/extension</code> folder unpacked. Leave the workbench running. For a first try, open <a href="http://127.0.0.1:4317/extension-demo.html">the local demo article</a>, right-click the fragrance ad, and choose <strong>Analyze this ad</strong>.</li>
+        </ol>
+        <p>The key stays in the local server’s memory when entered through the workbench. Analysis sends the selected image to OpenAI. The public web demo works without a key.</p>
+      </article>
+    </section>
   </main>
+  <footer><div class="shell footer-inner"><a class="wordmark" href="#main"><span class="mark" aria-hidden="true"></span> Ad Lens</a><a href="https://jonathancwalker.github.io/personal-portfolio/#projects">Jonathan Walker · All projects</a></div></footer>
 </body>
 </html>
