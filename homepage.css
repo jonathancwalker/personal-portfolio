@@ -256,3 +256,134 @@
   margin-top: .52rem;
   font-size: .84rem;
 }
+
+/* Homepage: portrait and Writing share a centered composition. */
+.home-with-writing-rail .home-title {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+  min-height: 144px;
+}
+.home-with-writing-rail .home-title h1 { padding: 0; }
+.home-with-writing-rail .home-portrait {
+  position: relative;
+  inset: auto;
+  flex: none;
+  width: 144px;
+  height: 144px;
+  border-radius: 50%;
+}
+.home-with-writing-rail .home-portrait img {
+  position: absolute;
+  left: -68%;
+  top: -7%;
+  width: 300%;
+  height: 231.7%;
+  max-width: none;
+  object-fit: fill;
+  transform: none;
+}
+.home-with-writing-rail .opening-experience {
+  --portrait-clearance: 0px;
+  margin-top: 1.15rem;
+}
+.home-with-writing-rail .opening-experience .intro-letter { margin-top: 1.1rem; }
+.home-with-writing-rail .opening-context {
+  gap: .55rem;
+  margin-top: 1.25rem;
+  padding-top: .85rem;
+}
+.home-with-writing-rail .home-links { margin-top: 1.35rem; }
+.home-with-writing-rail .writing-preview h2 {
+  font-size: 1.42rem;
+  font-style: italic;
+}
+.home-with-writing-rail .writing-preview h2::after {
+  display: block;
+  width: 2.25rem;
+  height: 1px;
+  margin-top: .38rem;
+  background: var(--link);
+  content: "";
+}
+.home-with-writing-rail .writing-list { margin-top: 1rem; }
+.home-with-writing-rail .writing-list a { font-size: 1.03rem; line-height: 1.3; }
+.home-with-writing-rail .writing-list time {
+  display: block;
+  margin: .55rem 0 0;
+  font-size: .8rem;
+}
+.home-with-writing-rail .writing-list p {
+  margin-top: .3rem;
+  color: var(--muted);
+  font-size: .88rem;
+  line-height: 1.38;
+}
+
+@media (min-width: 1180px) {
+  main.home-with-writing-rail {
+    display: grid;
+    grid-template-columns: minmax(0, 756px) 218px;
+    column-gap: 36px;
+    width: min(calc(100% - 3rem), 1010px);
+  }
+  .home-with-writing-rail > header { grid-column: 1; grid-row: 1; }
+  .home-with-writing-rail > #projects {
+    grid-column: 1;
+    grid-row: 2;
+    margin-top: 2.7rem;
+  }
+  .home-with-writing-rail > footer { grid-column: 1; grid-row: 3; }
+  .home-with-writing-rail > .writing-preview {
+    position: relative;
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: stretch;
+    width: 218px;
+    margin: 8.1rem 0 0;
+    padding: 0;
+    border: 0;
+  }
+  .home-with-writing-rail > .writing-preview::before {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -18px;
+    width: 1px;
+    background: #c7c0b4;
+    content: "";
+    pointer-events: none;
+  }
+  .home-with-writing-rail .writing-rail-inner {
+    position: sticky;
+    top: 1.3rem;
+  }
+}
+
+@media (max-width: 1179px) {
+  .home-with-writing-rail .home-title { min-height: 112px; }
+  .home-with-writing-rail .home-portrait { width: 112px; height: 112px; }
+  .home-with-writing-rail > .writing-preview { margin-top: 1.7rem; }
+  .home-with-writing-rail > #projects { margin-top: 1.7rem; }
+}
+
+@media (max-width: 540px) {
+  .home-with-writing-rail .home-title {
+    justify-content: space-between;
+    gap: .6rem;
+    min-height: 72px;
+  }
+  .home-with-writing-rail .home-title h1 { font-size: clamp(1.78rem, 7.6vw, 2.2rem); }
+  .home-with-writing-rail .home-portrait {
+    order: 2;
+    width: 72px;
+    height: 72px;
+  }
+  .home-with-writing-rail .opening-experience { margin-top: 1.1rem; }
+  .home-with-writing-rail .opening-context { margin-top: 1.1rem; }
+}
+
+@media (max-width: 360px) {
+  .home-with-writing-rail .home-title h1 { font-size: 1.72rem; }
+  .home-with-writing-rail .home-portrait { width: 48px; height: 48px; }
+}
