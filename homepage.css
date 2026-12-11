@@ -201,7 +201,7 @@
     height: var(--glint-height, 1.25em);
     border-radius: 999px;
     background: linear-gradient(105deg, transparent 34%, rgb(255 255 255 / .92) 50%, transparent 66%) 125% 0 / 240% 100% no-repeat;
-    animation: experience-image-glint 900ms ease-in-out var(--pill-shimmer-delay, 640ms) both;
+    animation: experience-image-glint 6s ease-in-out var(--pill-shimmer-delay, 640ms) infinite;
     pointer-events: none;
     content: "";
     transform: translateY(-50%);
@@ -219,8 +219,9 @@
   .opening-experience .duke { --pill-shimmer-delay: 1260ms; }
 
   @keyframes experience-image-glint {
-    from { background-position-x: 125%; }
-    to { background-position-x: -25%; }
+    0% { background-position-x: 125%; opacity: 0; }
+    2%, 15% { opacity: 1; }
+    16%, 100% { background-position-x: -25%; opacity: 0; }
   }
 }
 
