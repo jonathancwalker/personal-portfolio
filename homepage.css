@@ -308,17 +308,6 @@
 }
 .home-with-writing-rail .writing-list { margin-top: 1rem; }
 .home-with-writing-rail .writing-list a { font-size: 1.03rem; line-height: 1.3; }
-.home-with-writing-rail .writing-list time {
-  display: block;
-  margin: .55rem 0 0;
-  font-size: .8rem;
-}
-.home-with-writing-rail .writing-list p {
-  margin-top: .3rem;
-  color: var(--muted);
-  font-size: .88rem;
-  line-height: 1.38;
-}
 
 @media (min-width: 1180px) {
   main.home-with-writing-rail {
