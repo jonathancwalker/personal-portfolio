@@ -4,9 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Offcut · Jonathan Walker</title>
-  <meta name="description" content="A constrained agent environment to understand model reasoning and creativity along a multi-turn horizon.">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="case-studies.css">
+  <meta name="description" content="A replayable collage experiment that records how an AI agent cuts, places, and revises found images.">
+  <link rel="canonical" href="https://jonathancwalker.github.io/personal-portfolio/offcut.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://jonathancwalker.github.io/personal-portfolio/offcut.html">
+  <meta property="og:title" content="Offcut · Jonathan Walker">
+  <meta property="og:description" content="A replayable collage experiment that records how an AI agent cuts, places, and revises found images.">
+  <meta property="og:image" content="https://jonathancwalker.github.io/personal-portfolio/assets/offcut-tidal-observatory.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="case-studies.css?v=2">
+  <script src="figure-viewer.js" defer></script>
 </head>
 <body>
   <main class="case visual-case">
@@ -14,6 +22,7 @@
     <article>
       <header class="case-header">
         <h1>Offcut</h1>
+        <p class="project-meta">Agent tooling · Replay gallery · 2026</p>
         <p class="case-lead">I built a place for AI agents to make collages from images that already exist. I wanted to watch them work and see which choices I’d miss if I only looked at the finished piece.</p>
         <p class="case-action"><a href="https://jonathancwalker.github.io/offcut/">Open the gallery and replays</a></p>
       </header>
@@ -23,6 +32,11 @@
         <figcaption>Every accepted action in <em>The Tidal Observatory</em>, in the order it happened. Dashed lines separate five batches.</figcaption>
       </figure>
 
+      <figure>
+        <a href="assets/offcut-observatory-sequence.jpg"><img src="assets/offcut-observatory-sequence.jpg" width="1284" height="504" loading="lazy" alt="Three stages of The Tidal Observatory collage, from arranged cutouts to the finished fish."></a>
+        <figcaption>Three moments from the same replay. The log records 16 cuts, 16 placements, 10 transformations, a change in layer order, and a description.</figcaption>
+      </figure>
+
       <section>
         <h2>Watch for the small revisions</h2>
         <p>The part I like best happens near the end. The agent goes back and nudges the fins into place to close the gaps around the fish. You’d have a hard time spotting that revision in the finished image.</p>
@@ -30,15 +44,15 @@
       </section>
 
       <section>
-        <h2>Change the materials and see what sticks</h2>
-        <p>If a model gives a compelling account of why it chose a particular image, I want to see what happens when I change the available images or their order. Does it try to make the same thing out of different materials?</p>
+        <h2>What a replay can tell me</h2>
+        <p>I can reconstruct exactly which pieces moved. I can’t infer why the model picked them from the finished image or its own description. One way to test that would be to repeat the same brief with the images in a different order and compare the first cuts.</p>
       </section>
 
       <p class="source-notes case-sources"><a href="https://github.com/jonathancwalker/offcut/tree/main/experiments/003">Experiment record and action log</a> · <a href="https://github.com/jonathancwalker/offcut/blob/main/public/sources/CREDITS.md">Image credits</a></p>
     </article>
     <nav class="case-footer" aria-label="Project navigation">
         <a href="index.html#projects">← All projects</a>
-        <a href="plainer.html">Plainer →</a>
+        <a href="gnn.html">Assistive Technology Recommender →</a>
     </nav>
   </main>
 </body>

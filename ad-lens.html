@@ -5,6 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Ad Lens is a Chrome extension prototype for pausing over an ad and inspecting the evidence behind its persuasive message.">
   <title>Ad Lens | Jonathan Walker</title>
+  <link rel="canonical" href="https://jonathancwalker.github.io/personal-portfolio/ad-lens.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://jonathancwalker.github.io/personal-portfolio/ad-lens.html">
+  <meta property="og:title" content="Ad Lens | Jonathan Walker">
+  <meta property="og:description" content="Ad Lens is a Chrome extension prototype for pausing over an ad and inspecting the evidence behind its persuasive message.">
+  <meta property="og:image" content="https://jonathancwalker.github.io/personal-portfolio/assets/ad-lens-live-reading.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="ad-lens-project/site.css">
   <script src="ad-lens-project/demo.js" defer></script>
 </head>
@@ -17,14 +24,14 @@
   <main id="main">
     <section class="hero"><div class="shell hero-inner">
       <div>
-        <p class="eyebrow">Jonathan Walker · Duke University · Fall 2026</p>
+        <p class="eyebrow"><a href="index.html#projects">← Jonathan Walker</a> · Duke · Fall 2026</p>
         <h1>Read between<br>the ads.</h1>
         <p class="intro">Right-click an ad and see how its words and imagery make a pitch. I built Ad Lens, a Chrome extension that helps everyday readers make sense of the persuasive messages around them.</p>
-        <div class="actions"><a class="button primary" href="#demo">Try the interactive demo</a><a class="text-link" href="#walkthrough">Watch the walkthrough</a></div>
+        <div class="actions"><a class="button primary" href="#demo">Explore two prepared examples</a><a class="text-link" href="#walkthrough">Watch the real extension</a></div>
       </div>
       <figure class="hero-figure">
-        <a href="https://jonathancwalker.github.io/personal-portfolio/assets/ad-lens-live-reading.jpg">
-          <img src="https://jonathancwalker.github.io/personal-portfolio/assets/ad-lens-live-reading.jpg" width="1220" height="920" alt="Ad Lens on a recipe website. A captured advertisement and evidence note are visible in an anchored panel beside a crowded page.">
+        <a href="assets/ad-lens-live-reading.jpg">
+          <img src="assets/ad-lens-live-reading.jpg" width="1220" height="920" alt="Ad Lens on a recipe website. A captured advertisement and evidence note are visible in an anchored panel beside a crowded page.">
         </a>
         <figcaption>A live Chrome capture. The panel shows the exact image Luna received and the corresponding reading.</figcaption>
       </figure>
@@ -32,10 +39,10 @@
 
     <section class="shell section" id="demo">
       <div class="section-intro">
-        <p class="eyebrow">Interactive demo</p>
+        <p class="eyebrow">Interactive demo · Prepared readings</p>
         <h2>Pick an ad.<br>Inspect the pitch.</h2>
         <p>Choose a case, select the outlined ad, then choose <strong>Analyze this ad</strong>. Try the fragrance example first, then see what changes when the ad includes instructions aimed at the model.</p>
-        <p class="fine">This browser demo uses prepared readings for two fictional inputs. The Chrome extension runs fresh model analyses with a local workbench. <a href="#run">Run the live prototype</a>.</p>
+        <p class="fine">Both examples use saved responses. No model runs here. The second example shows how I want the model to handle instructions hidden in an ad. Its reliability is still untested. <a href="#run">Run the live prototype</a>.</p>
       </div>
       <div class="demo" data-demo>
         <div class="case-switch" role="group" aria-label="Demo cases">
@@ -114,7 +121,7 @@
       <div class="section-intro">
         <p class="eyebrow">Product &amp; process</p>
         <h2>From a crop to an explanation.</h2>
-        <p>Advertisers can use what they know about us to decide which emotions to appeal to. As a reader, I usually see only the finished ad. I wanted to make those tactics visible so people could decide for themselves whether to engage. I worked with Codex to build and evaluate the Chrome extension, model pipeline, and interaction prototypes.</p>
+        <p>Advertisers can use what they know about us to decide which emotions to appeal to. As a reader, I usually see only the finished ad. I wanted to make those tactics visible so people could decide for themselves whether to engage. I worked with Codex to build two ways to examine an ad. The Chrome extension sends the selected image straight to a vision model for an explanation. In a separate offline experiment, I tested whether a model could improve a classifier’s ranking of persuasion labels. Only that second system produced the scores below.</p>
       </div>
       <div class="flows">
         <article class="flow">
@@ -128,15 +135,16 @@
       </div>
       <div class="decisions">
         <article><h3>Keep the reader on the page</h3><p>The separate workbench was useful for experiments. But halfway down a recipe page, saving an image and opening another app felt like too much friction. I moved the reading into Chrome, then removed the second selection click when the ad boundary is clear.</p><h3>Show the model’s crop</h3><p>On a crowded page, a sticky banner entered the crop. The model quoted it as part of the ad. Its explanation fit the image I had sent, but I had sent the wrong image. That’s why I kept the preview and a manual picker.</p></article>
-        <article><h3>Give text and imagery a role</h3><p>The early neural fusion run put 98.47% of its average modality attention on the image branch. Combining OCR TF-IDF with frozen image features in a simpler logistic model improved held-out micro-F1 from 40.9% to 55.0%. It became the pilot’s candidate ranker.</p></article>
+        <article><h3>Give text and imagery a role</h3><p>How much did the ad copy add? I compared three logistic classifiers on the same 250 test ads. Text alone scored 39.7% micro-F1 and images alone scored 45.1%. Combining the two reached 55.0%, so I used the combined classifier to suggest labels in the pilot.</p></article>
       </div>
     </section>
 
     <section class="benchmark" id="benchmark"><div class="shell section">
       <div class="section-intro">
-        <p class="eyebrow">Benchmark</p>
-        <h2>What improved, and where it broke.</h2>
-        <p>The pilot asked whether adding Luna to a classifier would bring its ranked labels closer to human annotations. Using seed 531, it sampled 25 distinct ads from a 250-ad validation slice. The classifier was fit on the remaining 2,500 training ads. Luna saw the same images, OCR, the label taxonomy, and the classifier’s three suggestions.</p>
+        <p class="eyebrow">Offline pilot · 25 ads</p>
+        <h2>Three more first choices matched.</h2>
+        <p>Adding Luna corrected four first choices and lost one, taking agreement from 15 to 18 ads. Top-three matches rose from 19 to 23. These scores measure label agreement in the offline pilot. We still need a Luna-only comparison to isolate the value of the classifier, and reader feedback to judge the Chrome explanations.</p>
+        <p>Using seed 531, it sampled 25 distinct ads from a 250-ad validation slice. The classifier was fit on the remaining 2,500 training ads. Luna saw the same images, OCR, the label taxonomy, and the classifier’s three suggestions.</p>
       </div>
       <div class="results">
         <div class="figure-heading"><h3>Label agreement on 25 ads</h3><span class="legend"><span class="swatch baseline"></span> Classifier <span class="swatch hybrid"></span> Classifier + Luna</span></div>
@@ -174,7 +182,7 @@
           <a href="ad-lens-project/downloads/ad-lens-source.zip" download>Source and reproducibility archive</a>
           <a href="ad-lens-project/downloads/pilot-scores.csv" download>25-ad pilot scores (CSV)</a>
           <a href="ad-lens-project/downloads/classifier-test.csv" download>250-ad classifier scores (CSV)</a>
-          <a href="https://jonathancwalker.github.io/personal-portfolio/assets/ad-lens-progress-brief.pdf">Earlier project brief (PDF)</a>
+          <a href="assets/ad-lens-progress-brief.pdf">Earlier project brief (PDF)</a>
         </div>
       </div>
       <article class="run" id="run">
@@ -188,6 +196,6 @@
       </article>
     </section>
   </main>
-  <footer><div class="shell footer-inner"><a class="wordmark" href="#main"><span class="mark" aria-hidden="true"></span> Ad Lens</a><a href="https://jonathancwalker.github.io/personal-portfolio/#projects">Jonathan Walker · All projects</a></div></footer>
+  <footer><div class="shell footer-inner"><a href="index.html#projects">← All projects</a><a href="plainer.html">Plainer →</a></div></footer>
 </body>
 </html>

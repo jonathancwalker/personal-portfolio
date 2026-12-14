@@ -5,8 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Product Safety Engine · Jonathan Walker</title>
   <meta name="description" content="A search engine built on 10,000+ Consumer Product Safety Commission recalls to show how products similar to the one a team is building have failed in the past.">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="case-studies.css">
+  <link rel="canonical" href="https://jonathancwalker.github.io/personal-portfolio/product-safety.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://jonathancwalker.github.io/personal-portfolio/product-safety.html">
+  <meta property="og:title" content="Product Safety Engine · Jonathan Walker">
+  <meta property="og:description" content="A search engine built on 10,000+ Consumer Product Safety Commission recalls to show how products similar to the one a team is building have failed in the past.">
+  <meta property="og:image" content="https://jonathancwalker.github.io/personal-portfolio/assets/product-safety-search.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="case-studies.css?v=2">
+  <script src="figure-viewer.js" defer></script>
 </head>
 <body>
   <main class="case visual-case">
@@ -14,7 +22,9 @@
     <article>
       <header class="case-header">
         <h1>Product Safety Engine</h1>
+        <p class="project-meta">Search · Interactive dashboard</p>
         <p class="case-lead">I built a search tool that finds recalls for products like the one you’re designing. I wanted designers to see what went wrong before they settle on a design.</p>
+        <p class="case-action"><a href="https://designtk530-p1-landmines.streamlit.app/">Open the dashboard</a> · Try “playground” and inspect the ten closest notices.</p>
       </header>
 
       <figure class="case-hero">
@@ -35,7 +45,13 @@
         <p>A fall tells me what happened to someone. It leaves a lot open about what happened to the equipment. I rank products by shared keywords and similarity in meaning, then show the hazards in those matches so you can read the notices for yourself.</p>
       </section>
 
-      <p class="source-notes case-sources"><a href="https://designtk530-p1-landmines.streamlit.app/">Open the dashboard</a> · <a href="assets/product-safety-walkthrough.mp4">Full walkthrough with audio</a></p>
+      <section>
+        <h2>What would I change in a design review?</h2>
+        <p>If I were reviewing a playground design, I’d open the notices behind “falls and tip-overs” and separate a child falling from a structure from the structure itself tipping. Those lead to different questions about the design. The count alone can’t tell me which one to ask.</p>
+        <p>Three matches in ten describes this search result. It says nothing about the odds of an injury, and I haven’t measured how many relevant notices the search missed.</p>
+      </section>
+
+      <p class="source-notes case-sources"><a href="assets/product-safety-walkthrough.mp4">Full walkthrough with audio</a></p>
     </article>
     <nav class="case-footer" aria-label="Project navigation">
         <a href="index.html#projects">← All projects</a>

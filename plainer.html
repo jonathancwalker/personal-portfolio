@@ -5,8 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Plainer · Jonathan Walker</title>
   <meta name="description" content="A tool to decompose dense privacy policies into individual claims in plain language, so we can understand what data practices we’re agreeing to.">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="case-studies.css">
+  <link rel="canonical" href="https://jonathancwalker.github.io/personal-portfolio/plainer.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://jonathancwalker.github.io/personal-portfolio/plainer.html">
+  <meta property="og:title" content="Plainer · Jonathan Walker">
+  <meta property="og:description" content="A tool to decompose dense privacy policies into individual claims in plain language, so we can understand what data practices we’re agreeing to.">
+  <meta property="og:image" content="https://jonathancwalker.github.io/personal-portfolio/assets/privacy-planner-claim.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="case-studies.css?v=2">
+  <script src="figure-viewer.js" defer></script>
 </head>
 <body>
   <main class="case visual-case">
@@ -14,7 +22,9 @@
     <article>
       <header class="case-header">
         <h1>Plainer</h1>
+        <p class="project-meta">Interface design · Live web app · 2026</p>
         <p class="case-lead">I wanted to break privacy policies into pieces we can actually understand, so we can decide what we’re comfortable agreeing to. Plainer gives you one claim at a time and lets you check it against the original wording.</p>
+        <p class="case-action"><a href="https://plainer-gamma.vercel.app/">Try Plainer</a> · Choose Quick overview, open Instagram &amp; Facebook, then check the source on a card.</p>
       </header>
 
       <figure class="case-hero">
@@ -22,7 +32,7 @@
           <a href="assets/privacy-planner-claim.png"><img src="assets/privacy-planner-claim.png" width="1080" height="960" alt="Plainer claim card from the Meta overview, with options to react or check the source."></a>
           <a href="assets/privacy-planner-source.png"><img src="assets/privacy-planner-source.png" width="1080" height="960" alt="Plainer’s source view showing the policy wording behind the card."></a>
         </div>
-        <figcaption>A card from the saved Meta overview beside the original policy text. Select either screenshot to read it at full size.</figcaption>
+        <figcaption>The first view shows a claim from a saved Meta policy. The second shows the wording behind it. Select either screenshot to read it at full size.</figcaption>
       </figure>
 
       <section>
@@ -31,16 +41,22 @@
       </section>
 
       <section>
+        <h2>From policy text to a review</h2>
+        <p>You can start with a saved snapshot or bring your own policy. For a new analysis, a Node.js server sends policy text to OpenAI to generate plain-language claims. Each card links back to the wording it came from.</p>
+        <p>You can mark a claim Comfortable, Concerned, or Unsure, or skip it. Progress stays in your browser. The downloadable report keeps unresolved questions and unread cards visible, so finishing the overview doesn’t look like finishing the policy.</p>
+      </section>
+
+      <section>
         <h2>The quote was right. The claim was wrong.</h2>
         <p>Meta’s policy puts the same list of data types under several purposes. The parser dropped the heading that explained why Meta used the data. The quote passed the check word for word. The card was wrong about what the data was used for.</p>
-        <p>I changed how the parser reads those headings. In the examples I rechecked, the marketing and research lists stayed attached to the right purpose.</p>
+        <p>I changed how the parser reads those headings. In the examples I rechecked, the marketing and research lists stayed attached to the right purpose. That spot check leaves two questions open. How often do cards preserve the full meaning, and how much do readers retain?</p>
       </section>
 
       <p class="source-notes case-sources"><a href="https://github.com/jonathancwalker/bite-sized-privacy-policy">Code and project notes</a></p>
     </article>
     <nav class="case-footer" aria-label="Project navigation">
         <a href="index.html#projects">← All projects</a>
-        <a href="gnn.html">Assistive Technology Recommender →</a>
+        <a href="pillstamp.html">PillStamp →</a>
     </nav>
   </main>
 </body>

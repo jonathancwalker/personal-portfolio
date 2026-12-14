@@ -5,8 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PillStamp · Jonathan Walker</title>
   <meta name="description" content="A palm-operated blister-pack opener designed for people with limited grip strength.">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="case-studies.css">
+  <link rel="canonical" href="https://jonathancwalker.github.io/personal-portfolio/pillstamp.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://jonathancwalker.github.io/personal-portfolio/pillstamp.html">
+  <meta property="og:title" content="PillStamp · Jonathan Walker">
+  <meta property="og:description" content="A palm-operated blister-pack opener designed for people with limited grip strength.">
+  <meta property="og:image" content="https://jonathancwalker.github.io/personal-portfolio/assets/pillstamp-cad.avif">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="case-studies.css?v=2">
+  <script src="figure-viewer.js" defer></script>
 </head>
 <body>
   <main class="case visual-case">
@@ -14,17 +22,18 @@
     <article>
       <header class="case-header">
         <h1>PillStamp</h1>
-        <p class="case-lead">I designed a tabletop opener for pills in blister packs. I wanted the motion to feel like using a stapler, with the table taking the force you’d usually apply with your fingers.</p>
+        <p class="project-meta">Industrial design · CAD and simulation</p>
+        <p class="case-lead">A blister pack asks you to hold it steady and push a pill through foil with your fingertips. I designed a tabletop concept that works like a stapler. You line up the pack, then press down with your palm.</p>
       </header>
 
       <figure class="case-hero">
         <a href="assets/pillstamp-cad.avif"><img src="assets/pillstamp-cad.avif" width="1744" height="823" alt="Original CAD showing PillStamp assembled and exploded, with the punch, blister guide, and collection tray visible."></a>
-        <figcaption>The guide lines up one blister under the punch. The pill drops into the tray below.</figcaption>
+        <figcaption>In the CAD model, a guide positions one blister under the punch and a tray catches the pill.</figcaption>
       </figure>
 
       <section>
         <h2>Getting the pill out of the tray matters, too</h2>
-        <p>I gave the tray a wide lip. If you need a precise pinch to pull it out, I’ve just moved the grip problem to the end of the task. I’d try it with people who have trouble gripping and see how they actually retrieve the pill.</p>
+        <p>Switching to a downward press only solves part of the problem. I gave the collection tray a wide lip. If you need a precise pinch to pull it out, I’ve just moved the grip problem to the end of the task.</p>
         <figure>
           <a href="assets/pillstamp-sketches.avif"><img src="assets/pillstamp-sketches.avif" width="2048" height="781" loading="lazy" alt="Original hand sketches of early PillStamp handles, press shapes, and tray ideas."></a>
           <figcaption>Early sketches of different handles, press shapes, and ways to catch the pill.</figcaption>
@@ -33,18 +42,23 @@
 
       <section>
         <h2>The first punch pin was the weak spot</h2>
-        <p>I simulated a 250-pound person leaning on the press. A thicker punch pin raised the simulated safety factor from 1.7 to 3.2. I’d want to build one and see how the mechanism holds up after repeated use.</p>
+        <p>I simulated a 250-pound person leaning on the press. A thicker punch pin raised the simulated safety factor from 1.7 to 3.2. That result guided the pin dimensions in the CAD model.</p>
         <figure>
           <a href="assets/pillstamp-load-study.avif"><img src="assets/pillstamp-load-study.avif" width="1632" height="840" loading="lazy" alt="Original CAD load simulations comparing the first punch pin with the thicker revision."></a>
           <figcaption>Original load simulations for the first pin and the thicker revision.</figcaption>
         </figure>
       </section>
 
-      <p class="source-notes case-sources"><a href="https://www.fromjonathan.com/portfolio-pages/pillstamp">Original sketches, CAD, and analysis</a></p>
+      <section>
+        <h2>What the simulation leaves open</h2>
+        <p>The design is still at the CAD stage. A physical test would need to cover the whole task, from aligning different packs to retrieving an intact pill and clearing the foil. The load study can’t establish durability or whether a person with limited grip can do that independently.</p>
+      </section>
+
+      <p class="source-notes case-sources"><a href="https://www.fromjonathan.com/portfolio-pages/pillstamp">Archive · Sketches, CAD, and analysis</a></p>
     </article>
     <nav class="case-footer" aria-label="Project navigation">
       <a href="index.html#projects">← All projects</a>
-      <a href="mm-cv-sorter.html">M&amp;M Sorter →</a>
+      <a href="product-safety.html">Product Safety Engine →</a>
     </nav>
   </main>
 </body>
