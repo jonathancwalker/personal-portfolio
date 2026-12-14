@@ -26,6 +26,7 @@ async function copyEmailAddress(address) {
 }
 
 for (const button of document.querySelectorAll('button.email-copy[data-email]')) {
+  button.hidden = false;
   const status = button.nextElementSibling;
   const address = button.dataset.email;
   let clearStatus;

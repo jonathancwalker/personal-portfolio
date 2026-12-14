@@ -3,16 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Jonathan Walker</title>
-  <meta name="description" content="Selected projects by Jonathan Walker in AI evaluation, product safety, and assistive technology.">
-  <link rel="stylesheet" href="style.css?v=6">
-  <link rel="stylesheet" href="homepage.css?v=5">
+  <title>Jonathan Walker · AI engineering and product design</title>
+  <meta name="description" content="Jonathan Walker builds and evaluates AI at the NBA. Explore his work in AI evaluation, inclusive design, and assistive technology.">
+  <link rel="canonical" href="https://jonathancwalker.github.io/personal-portfolio/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jonathancwalker.github.io/personal-portfolio/">
+  <meta property="og:title" content="Jonathan Walker · AI engineering and product design">
+  <meta property="og:description" content="Jonathan Walker builds and evaluates AI at the NBA. Explore his work in AI evaluation, inclusive design, and assistive technology.">
+  <meta property="og:image" content="https://jonathancwalker.github.io/personal-portfolio/assets/jonathan-walker-pic1.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="homepage.css?v=6">
   <script src="experience-cards.js" defer></script>
   <script src="portrait.js" defer></script>
-  <script src="email-copy.js?v=2" defer></script>
+  <script src="email-copy.js?v=3" defer></script>
 </head>
 <body>
-  <main class="home home-with-writing-rail">
+  <main class="home portfolio-home">
     <header>
       <div class="home-title">
         <a class="home-portrait" href="assets/jonathan-walker-pic1.jpg" aria-label="Enlarge portrait of Jonathan Walker">
@@ -23,156 +30,160 @@
       <div class="opening-experience">
         <p class="opening-line">I build and evaluate AI <span class="current-role">at the <a class="employer nba" href="experience.html#nba" data-card="nba-card"><span class="employer-label">NBA</span></a>.</span></p>
         <div class="intro-letter">
-          <p>I believe technology should promote human flourishing. The tools we build should protect our agency and guard against exploitation. Tech should give us the clarity to make good decisions for ourselves, the time and attention to sustain meaningful relationships, and more room to live well. I see this as an <strong>unalienable</strong> right.</p>
+          <p>I turn questions from basketball fans into tests for an AI assistant. When it gives a bad answer, I want to know why. Did it look up the wrong player? Did it misread the right stats?</p>
+          <p>I believe technology should help people flourish. In <a href="turnlens.html">TurnLens</a>, I’m exploring where an AI assistant crosses the line between helping you decide and deciding for you.</p>
         </div>
         <div class="opening-context">
-          <p class="prior-work">Previously at <span class="pill-ending"><a class="employer microsoft" href="experience.html#microsoft-xbox" data-card="xbox-card">Microsoft Xbox</a>,</span> with contract work for <span class="pill-ending"><a class="employer meta" href="experience.html#meta-reality-labs" data-card="reality-card">Meta Reality Labs</a>.</span></p>
-          <p>I’m also studying at <span class="pill-ending"><a class="employer duke" href="https://masters.pratt.duke.edu/design-technology-innovation/" data-card="duke-card">Duke Engineering</a>.</span></p>
+          <p class="prior-work">I worked on accessible gaming at <span class="pill-ending"><a class="employer microsoft" href="experience.html#microsoft-xbox" data-card="xbox-card">Microsoft Xbox</a></span> and on VR accessibility as a contractor for <span class="pill-ending"><a class="employer meta" href="experience.html#meta-reality-labs" data-card="reality-card">Meta Reality Labs</a>.</span></p>
+          <p>I’m pursuing a master’s in Design and Technology Innovation at <span class="pill-ending"><a class="employer duke" href="experience.html#education" data-card="duke-card">Duke Engineering</a>.</span></p>
         </div>
       </div>
       <section class="experience-card" id="nba-card" popover aria-labelledby="nba-card-title" hidden>
         <h2 id="nba-card-title">NBA</h2>
         <p class="experience-card-role">AI Software Engineer · October 2026–present</p>
-        <p>I started as an engineering intern, moved into AI product evaluations, and now build AI tools as a software engineer.</p>
-        <a href="assets/jonathan-walker-resume.pdf">View résumé <span aria-hidden="true">→</span></a>
+        <p>I built an evaluation suite to check how an AI assistant retrieves basketball facts and uses them in its answers.</p>
+        <a href="experience.html#nba">My work at the NBA <span aria-hidden="true">→</span></a>
       </section>
       <section class="experience-card" id="xbox-card" popover aria-labelledby="xbox-card-title" hidden>
         <h2 id="xbox-card-title">Microsoft Xbox</h2>
         <p class="experience-card-role">AI Product Manager Intern · Summer 2025</p>
         <p>I co-organized an inclusive design sprint with disabled gamers and helped reduce the cost of the Xbox Adaptive Controller by 20%.</p>
-        <a href="assets/jonathan-walker-resume.pdf">View résumé <span aria-hidden="true">→</span></a>
+        <a href="experience.html#microsoft-xbox">My work at Xbox <span aria-hidden="true">→</span></a>
       </section>
       <section class="experience-card" id="reality-card" popover aria-labelledby="reality-card-title" hidden>
         <h2 id="reality-card-title">Meta Reality Labs</h2>
         <p class="experience-card-role">Inclusive Co-Design Expert · October 2023</p>
         <p>I assessed VR accessibility with designers, researchers, and engineers, and turned user interviews into design recommendations.</p>
-        <a href="assets/jonathan-walker-resume.pdf">View résumé <span aria-hidden="true">→</span></a>
+        <a href="experience.html#meta-reality-labs">My work at Reality Labs <span aria-hidden="true">→</span></a>
       </section>
       <section class="experience-card" id="duke-card" popover aria-labelledby="duke-card-title" hidden>
         <h2 id="duke-card-title">Duke University</h2>
         <p><strong>Current master’s</strong><br>MEng in Design &amp; Technology Innovation</p>
-        <p><strong>Undergrad</strong><br>Self-designed BSE in Human-Centered Product Design and Intelligent Machines</p>
-        <a href="https://masters.pratt.duke.edu/design-technology-innovation/">Pratt master’s program <span aria-hidden="true">↗</span></a>
+        <p><strong>Undergrad</strong><br>Self-designed BSE in Intelligent Machines and Human-Centered Product Design</p>
+        <a href="experience.html#education">Education and scholarship <span aria-hidden="true">→</span></a>
       </section>
-      <nav class="home-links" aria-label="Contact and résumé">
-        <span><button class="email-copy" type="button" data-email="Jonathan@FromJonathan.com" aria-label="Email, copy address" title="Copy email address">Email</button><span class="email-copy-status" role="status"></span></span>
-        <a href="assets/jonathan-walker-resume.pdf">Résumé</a>
+      <nav class="home-links" aria-label="Experience and contact">
+        <a href="experience.html">Experience</a>
+        <a href="assets/jonathan-walker-resume.pdf?v=202612">Résumé</a>
+        <a href="https://github.com/jonathancwalker">GitHub</a>
         <a href="https://www.linkedin.com/in/jonathancwalker-/">LinkedIn</a>
+        <a href="mailto:Jonathan@FromJonathan.com">Email</a>
+        <span><button class="email-copy" type="button" data-email="Jonathan@FromJonathan.com" hidden>Copy email</button><span class="email-copy-status" role="status"></span></span>
       </nav>
     </header>
-
-    <section class="home-section writing-preview" id="writing" aria-labelledby="writing-title">
-      <div class="writing-rail-inner">
-        <h2 id="writing-title">Writing</h2>
-        <ul class="writing-list">
-          <li>
-            <a href="embedded-understanding.html">On Embedded &amp; Embodied Understanding</a>
-          </li>
-        </ul>
-      </div>
-    </section>
 
     <section class="home-section" id="projects" aria-labelledby="project-list-title">
       <h2 id="project-list-title">Selected work</h2>
       <ul class="project-grid study-work" role="list">
         <li>
+          <a class="project-card" href="turnlens.html">
+            <span class="project-thumbnail project-thumbnail-cropped thumbnail-finding">
+              <img src="assets/turnlens-sidebar.png" width="360" height="550" loading="lazy" alt="">
+            </span>
+            <span class="project-copy">
+              <span class="project-title">TurnLens</span>
+              <span class="project-meta">AI evaluation · Chrome prototype · 2026</span>
+              <span class="project-description">I tested whether an AI judge could tell when the same advice went from helpful to overstepping.</span>
+            </span>
+          </a>
+        </li>
+        <li>
           <a class="project-card" href="ad-lens.html">
             <span class="project-thumbnail project-thumbnail-ad-lens">
               <span class="project-thumbnail-cropped thumbnail-captured-ad">
-                <img src="assets/ad-lens-live-reading.jpg" width="1220" height="920" loading="lazy" alt="The advertisement captured in Ad Lens">
+                <img src="assets/ad-lens-live-reading.jpg" width="1220" height="920" loading="lazy" alt="">
               </span>
               <span class="project-thumbnail-cropped thumbnail-ad-reading">
-                <img src="assets/ad-lens-live-reading.jpg" width="1220" height="920" loading="lazy" alt="The Ad Lens evidence note explaining the headline and price">
+                <img src="assets/ad-lens-live-reading.jpg" width="1220" height="920" loading="lazy" alt="">
               </span>
             </span>
             <span class="project-copy">
               <span class="project-title">Ad Lens</span>
-              <span class="project-description">A Chrome extension that shows how ads use words and design to persuade.</span>
-            </span>
-          </a>
-        </li>
-        <li>
-          <a class="project-card" href="turnlens.html">
-            <span class="project-thumbnail project-thumbnail-cropped thumbnail-finding">
-              <img src="assets/turnlens-sidebar.png" width="360" height="550" loading="lazy" alt="A TurnLens finding highlights “Don’t call your friend Sam” and explains why it was flagged">
-            </span>
-            <span class="project-copy">
-              <span class="project-title">TurnLens</span>
-              <span class="project-description">A Chrome extension and benchmark for spotting when an AI assistant steers or pressures you.</span>
-            </span>
-          </a>
-        </li>
-        <li>
-          <a class="project-card" href="product-safety.html">
-            <span class="project-thumbnail project-thumbnail-top">
-              <img src="assets/product-safety-search.jpg" width="1280" height="720" loading="lazy" alt="Product Safety Engine search with a chart of playground hazards">
-            </span>
-            <span class="project-copy">
-              <span class="project-title">Product Safety Engine</span>
-              <span class="project-description">Search 10,000+ recalls to see how products like yours have failed.</span>
-            </span>
-          </a>
-        </li>
-        <li>
-          <a class="project-card" href="offcut.html">
-            <span class="project-thumbnail project-thumbnail-sequence">
-              <img src="assets/offcut-observatory-sequence.jpg" width="1284" height="504" loading="lazy" alt="Three stages of the Tidal Observatory collage">
-            </span>
-            <span class="project-copy">
-              <span class="project-title">Offcut</span>
-              <span class="project-description">Watch AI agents make collages from found images and replay every cut and revision.</span>
+              <span class="project-meta">Product engineering · Chrome prototype · 2026</span>
+              <span class="project-description">A stray banner changed how a model interpreted an ad. My extension lets you check exactly what the model saw.</span>
             </span>
           </a>
         </li>
         <li>
           <a class="project-card" href="plainer.html">
             <span class="project-thumbnail project-thumbnail-claim">
-              <img src="assets/privacy-planner-claim.png" width="1080" height="960" loading="lazy" alt="A Plainer card summarizes a claim from a privacy policy">
+              <img src="assets/privacy-planner-claim.png" width="1080" height="960" loading="lazy" alt="">
             </span>
             <span class="project-copy">
               <span class="project-title">Plainer</span>
-              <span class="project-description">Turns privacy policies into plain-language claims you can check against the source.</span>
-            </span>
-          </a>
-        </li>
-        <li>
-          <a class="project-card" href="gnn.html">
-            <span class="project-thumbnail">
-              <img src="assets/gnn-original-graph.avif" width="1105" height="506" loading="lazy" alt="User and device nodes connected in the assistive technology graph">
-            </span>
-            <span class="project-copy">
-              <span class="project-title">Assistive Technology Recommender</span>
-              <span class="project-description">Recommends computer-access devices based on what people want to do and what gets in the way.</span>
+              <span class="project-meta">Interface design · Live web app · 2026</span>
+              <span class="project-description">I added an eight-card overview to a 174-card privacy review. Readers can trace each claim back to the policy.</span>
             </span>
           </a>
         </li>
         <li>
           <a class="project-card" href="pillstamp.html">
             <span class="project-thumbnail">
-              <img src="assets/pillstamp-cad.avif" width="1744" height="823" loading="lazy" alt="Assembled and exploded CAD views of the PillStamp opener">
+              <img src="assets/pillstamp-cad.avif" width="1744" height="823" loading="lazy" alt="">
             </span>
             <span class="project-copy">
               <span class="project-title">PillStamp</span>
-              <span class="project-description">A palm-operated blister-pack opener for people with limited grip strength.</span>
-            </span>
-          </a>
-        </li>
-        <li>
-          <a class="project-card" href="mm-cv-sorter.html">
-            <span class="project-thumbnail">
-              <img src="assets/mm-sorter-prototype.png" width="1000" height="563" loading="lazy" alt="Tabletop M&amp;M sorter with foam-core chutes and separate catch bins">
-            </span>
-            <span class="project-copy">
-              <span class="project-title">M&amp;M Sorter</span>
-              <span class="project-description">A computer-vision Plinko board that sorts M&amp;Ms by type. Because why not?</span>
+              <span class="project-meta">Industrial design · CAD and simulation</span>
+              <span class="project-description">I designed a blister-pack opener that trades a fingertip pinch for a palm press.</span>
             </span>
           </a>
         </li>
       </ul>
     </section>
 
+    <section class="home-section" id="experiments" aria-labelledby="experiments-title">
+      <h2 id="experiments-title">More experiments</h2>
+      <ul class="experiment-list" role="list">
+        <li>
+          <a class="project-card" href="product-safety.html">
+            <span class="project-copy">
+              <span class="project-title">Product Safety Engine</span>
+              <span class="project-meta">Search · Interactive dashboard</span>
+              <span class="project-description">I built a search tool for 10,027 recalls after finding a flaw in my first attempt to rank product risk.</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="project-card" href="offcut.html">
+            <span class="project-copy">
+              <span class="project-title">Offcut</span>
+              <span class="project-meta">Agent tooling · Replay gallery · 2026</span>
+              <span class="project-description">I logged 44 actions to replay an AI collage, down to the last adjustment of a fish’s fins.</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="project-card" href="gnn.html">
+            <span class="project-copy">
+              <span class="project-title">Assistive Technology Recommender</span>
+              <span class="project-meta">Machine learning · Simulation · 2025</span>
+              <span class="project-description">I tested a device recommender on 348 fictional profiles and found that one test split overstated its advantage.</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="project-card" href="mm-cv-sorter.html">
+            <span class="project-copy">
+              <span class="project-title">M&amp;M Sorter</span>
+              <span class="project-meta">Computer vision · Hardware prototype</span>
+              <span class="project-description">A Raspberry Pi, servo gates, and a Plinko board. Sometimes the prediction was right and the candy still bounced into the wrong bin.</span>
+            </span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="home-section" id="writing" aria-labelledby="writing-title">
+      <h2 id="writing-title">Notes</h2>
+      <ul class="writing-list">
+        <li><a href="embedded-understanding.html">On Embedded &amp; Embodied Understanding</a> <time datetime="2026-03">March 2026</time>
+          <p>What gets lost between a user interview and the slide that sums it up?</p>
+        </li>
+      </ul>
+    </section>
+
     <footer class="home-section closing-note" aria-label="Closing note">
-      <p>Working on something that helps people live well with technology? <button class="email-copy" type="button" data-email="Jonathan@FromJonathan.com" aria-label="I’d love to hear about it. Copy email address" title="Copy email address">I’d love to hear about it.</button><span class="email-copy-status" role="status"></span></p>
+      <p>Working on something that helps people live well with technology? <a href="mailto:Jonathan@FromJonathan.com">I’d love to hear about it.</a></p>
       <p class="closing-signature">from, jonathan</p>
     </footer>
   </main>

@@ -134,6 +134,12 @@ a:focus-visible {
   text-decoration: underline;
 }
 .project-card:hover .project-title { text-decoration-thickness: .105em; }
+.project-meta {
+  display: block;
+  margin-top: .29rem;
+  color: var(--muted);
+  font: .76rem/1.45 system-ui, sans-serif;
+}
 .project-description {
   display: block;
   margin-top: .22rem;
@@ -185,6 +191,7 @@ a:focus-visible {
 .evidence-pair img { width: 100%; }
 .source-notes { font-size: .88rem; }
 .note-body { margin-top: 1.4rem; max-width: 63ch; }
+.note-body h2 { margin-block: 1.25rem .55rem; font-size: 1.28rem; }
 .note-body ol { padding-inline-start: 1.35rem; }
 .note-body blockquote {
   margin: 1.4rem 0;
@@ -192,7 +199,6 @@ a:focus-visible {
   border-inline-start: 2px solid var(--rule);
 }
 .note-body hr { margin-block: 1.65rem 1rem; border: 0; border-top: 1px solid var(--rule); }
-.note-body h2 { font-size: 1.28rem; }
 .case-footer {
   border-top: 1px solid var(--rule);
   margin-top: 2.15rem;

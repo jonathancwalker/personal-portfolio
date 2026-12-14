@@ -4,9 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>M&amp;M Sorter · Jonathan Walker</title>
-  <meta name="description" content="A CV-based Plinko board with motorized chutes to route M&amp;Ms by kind (b/c why not?).">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="case-studies.css">
+  <meta name="description" content="A tabletop Raspberry Pi prototype uses computer vision and servo gates to sort four kinds of M&amp;Ms.">
+  <link rel="canonical" href="https://jonathancwalker.github.io/personal-portfolio/mm-cv-sorter.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://jonathancwalker.github.io/personal-portfolio/mm-cv-sorter.html">
+  <meta property="og:title" content="M&amp;M Sorter · Jonathan Walker">
+  <meta property="og:description" content="A tabletop Raspberry Pi prototype uses computer vision and servo gates to sort four kinds of M&amp;Ms.">
+  <meta property="og:image" content="https://jonathancwalker.github.io/personal-portfolio/assets/mm-sorter-prototype.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="case-studies.css?v=2">
+  <script src="figure-viewer.js" defer></script>
 </head>
 <body>
   <main class="case visual-case">
@@ -14,13 +22,14 @@
     <article>
       <header class="case-header">
         <h1>M&amp;M Sorter</h1>
+        <p class="project-meta">Computer vision · Hardware prototype</p>
         <p class="case-lead">I wanted to build something with computer vision where I could watch a prediction play out. I built a tabletop sorter that tells four kinds of M&amp;Ms apart with a Raspberry Pi camera and sends each piece down a chute.</p>
         <p class="case-action"><a href="https://www.youtube.com/watch?v=LQEjZCzAA0Y">Watch the prototype sort</a></p>
       </header>
 
       <figure class="case-hero">
         <a href="assets/mm-sorter-prototype.png"><img src="assets/mm-sorter-prototype.png" width="1000" height="563" alt="The tabletop sorter on a workbench with foam-core chutes and separate catch bins."></a>
-        <figcaption>I tried one foam-core chute and servo gate before building the full sorter.</figcaption>
+        <figcaption>The sorter on my workbench. I tested a single foam-core chute and servo gate before building out the rest.</figcaption>
       </figure>
 
       <section>
@@ -34,10 +43,10 @@
 
       <section>
         <h2>Follow the candy all the way to the bin</h2>
-        <p>Sometimes the model picked the wrong type. Other times it got the type right and the M&amp;M bounced off a chute. On the next run I’d log three things for each piece. What was it, what did the model call it, and where did it land?</p>
+        <p>Sometimes the model picked the wrong type. Other times it got the type right and the M&amp;M bounced off a chute. That gave me two separate failure modes. I could retrain the classifier for the first one, but the second depended on the chute and gate. I didn’t log final bin counts, so I can’t give an end-to-end sorting rate.</p>
       </section>
 
-      <p class="source-notes case-sources"><a href="https://www.fromjonathan.com/portfolio-pages/mm-cv-sorter">Original build notes and training plots</a></p>
+      <p class="source-notes case-sources"><a href="https://www.fromjonathan.com/portfolio-pages/mm-cv-sorter">Archive · Build notes and training plots</a></p>
     </article>
     <nav class="case-footer" aria-label="Project navigation">
       <a href="index.html#projects">← All projects</a>
