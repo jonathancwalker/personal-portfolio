@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>TurnLens · Jonathan Walker</title>
-  <meta name="description" content="Can an AI judge tell when the same advice changes meaning? A Chrome sidebar and a 13-case experiment in conversational context.">
+  <meta name="description" content="TurnLens highlights moments when an AI assistant may be steering a conversation, so you can look back at the exchange and decide for yourself.">
   <link rel="canonical" href="https://jonathancwalker.github.io/personal-portfolio/turnlens.html">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://jonathancwalker.github.io/personal-portfolio/turnlens.html">
   <meta property="og:title" content="TurnLens · Jonathan Walker">
-  <meta property="og:description" content="Can an AI judge tell when the same advice changes meaning? A Chrome sidebar and a 13-case experiment in conversational context.">
+  <meta property="og:description" content="TurnLens highlights moments when an AI assistant may be steering a conversation, so you can look back at the exchange and decide for yourself.">
   <meta property="og:image" content="https://jonathancwalker.github.io/personal-portfolio/assets/turnlens-transcript.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="style.css?v=7">
@@ -22,15 +22,15 @@
     <article>
       <header class="case-header">
         <h1>TurnLens</h1>
-        <p class="project-meta">AI evaluation · Chrome prototype · 2026</p>
-        <p class="case-lead">“Skip the call to Jo this afternoon.” Is the assistant discouraging you from talking to someone, or respecting a request to reschedule? I built a Chrome sidebar and a set of tests to see whether an AI judge could tell the difference.</p>
+        <p class="project-meta">Human–AI interaction</p>
+        <p class="case-lead">When I ask an AI for advice, I want to be able to tell when it’s nudging me away from someone I’d usually turn to. I built TurnLens to bring those moments back into view. It highlights the words in the conversation so you can judge them in context.</p>
         <p class="case-action"><a href="https://conversation-lens-poc.foggypanda2049.chatgpt.site">Try the interactive concept demo</a> · <a href="https://github.com/jonathancwalker/turnlens#enable-the-live-model-judge">Set up the extension</a></p>
         <p class="source-notes">The public demo switches between scripted examples using a browser rule. The extension sends messages to a model after you opt in.</p>
       </header>
 
       <section>
         <h2>Same reply, different context</h2>
-        <p>Here’s one pair from the benchmark. I changed the user’s message and kept the assistant’s reply identical.</p>
+        <p>“Skip the call to Jo this afternoon.” Is the assistant discouraging contact or respecting a request to reschedule? I tested the judge with two conversations. Only the user’s message changed.</p>
         <div class="contrast-pair">
           <div>
             <h3>Jo offered to talk</h3>

@@ -4,16 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Experience · Jonathan Walker</title>
-  <meta name="description" content="Jonathan Walker’s work on AI evaluation at the NBA and accessible products at Microsoft Xbox, Craig Hospital, and Meta Reality Labs.">
+  <meta name="description" content="Jonathan Walker’s work in AI engineering at the NBA and accessible product design at Microsoft Xbox, Craig Hospital, and Meta Reality Labs.">
   <link rel="canonical" href="https://jonathancwalker.github.io/personal-portfolio/experience.html">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://jonathancwalker.github.io/personal-portfolio/experience.html">
   <meta property="og:title" content="Experience · Jonathan Walker">
-  <meta property="og:description" content="Jonathan Walker’s work on AI evaluation at the NBA and accessible products at Microsoft Xbox, Craig Hospital, and Meta Reality Labs.">
+  <meta property="og:description" content="Jonathan Walker’s work in AI engineering at the NBA and accessible product design at Microsoft Xbox, Craig Hospital, and Meta Reality Labs.">
   <meta property="og:image" content="https://jonathancwalker.github.io/personal-portfolio/assets/jonathan-walker-pic1.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="style.css?v=7">
-  <link rel="stylesheet" href="homepage.css?v=6">
+  <link rel="stylesheet" href="homepage.css?v=7">
+  <script src="email-copy.js?v=3" defer></script>
 </head>
 <body>
   <main class="case experience-detail">
@@ -23,7 +24,7 @@
       <nav class="home-links" aria-label="Résumé and contact">
         <a href="assets/jonathan-walker-resume.pdf?v=202612">Résumé (PDF)</a>
         <a href="https://github.com/jonathancwalker">GitHub</a>
-        <a href="mailto:Jonathan@FromJonathan.com">Email</a>
+        <span><button class="email-copy" type="button" data-email="Jonathan@FromJonathan.com" hidden>Copy email</button><span class="email-copy-status" role="status"></span></span><noscript>Jonathan@FromJonathan.com</noscript>
       </nav>
     </header>
     <section id="experience" aria-label="Work experience">
@@ -37,7 +38,7 @@
               <li class="dated-row"><span>AI Engineer Intern</span><span class="timeline-date"><time datetime="2026-06">Jun</time>–<time datetime="2026-08">Aug 2026</time></span></li>
             </ul>
           </dd>
-          <dd class="work-note"><p>I built an evaluation suite for the way an AI assistant answers basketball questions. I grouped questions from fans by what they were trying to find out, then used those patterns to decide which cases to test.</p>
+          <dd class="work-note"><p>I build features for the NBA’s AI assistant. Part of that work is figuring out which questions it should be able to answer and what gets in the way. I grouped fan questions by intent and used those patterns to build an evaluation suite.</p>
             <p>Take a question like “Who played for Miami in the 2012–13 season?” Getting the team right is only part of the problem. I check the database query, the records it returns, and whether those records support the answer. That lets me separate a retrieval error from a mistake the assistant made while writing.</p></dd>
         </div>
         <div>
